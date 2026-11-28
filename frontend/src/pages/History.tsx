@@ -1,3 +1,4 @@
+import { History as HistoryIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSeller } from "../context/SellerContext";
 import { EmptyState, Loading } from "../components/ui/Loading";
@@ -21,7 +22,7 @@ export default function History() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="📜" title="Analysis History" subtitle="Past SELLERIQ runs" accent="#64748b" soft="#f1f5f9" />
+      <AgentHeader icon={<HistoryIcon size={22} />} title="Analysis History" subtitle="Past SELLERIQ runs" accent="#64748b" soft="#f1f5f9" />
       {rows.length === 0 ? (
         <EmptyState title="No analyses yet" hint="Run one from Ask SELLERIQ." />
       ) : (

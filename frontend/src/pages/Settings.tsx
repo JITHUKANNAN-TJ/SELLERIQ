@@ -1,3 +1,4 @@
+import { Settings as SettingsIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSeller } from "../context/SellerContext";
 import { EmptyState } from "../components/ui/Loading";
@@ -13,7 +14,7 @@ export default function Settings() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <AgentHeader icon="⚙️" title="Settings" subtitle="Seller profile & preferences" accent="#64748b" soft="#f1f5f9" />
+      <AgentHeader icon={<SettingsIcon size={22} />} title="Settings" subtitle="Seller profile & preferences" accent="#64748b" soft="#f1f5f9" />
       <Card>
         <CardHeader title="Profile" accent="#64748b" />
         <div className="p-5 space-y-3 text-sm">

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSeller } from "../context/SellerContext";
+import { Brain } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -31,7 +32,7 @@ export default function Analyst() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="🧠" title="Business Analyst" subtitle="Cross-functional intelligence" accent="#6366f1" soft="#e0e7ff" />
+      <AgentHeader icon={<Brain size={22} />} title="Business Analyst" subtitle="Cross-functional intelligence" accent="#6366f1" soft="#e0e7ff" />
       <Card>
         <CardHeader title="Overall Insight" subtitle={insight} accent="#6366f1" />
         <div className="p-4">

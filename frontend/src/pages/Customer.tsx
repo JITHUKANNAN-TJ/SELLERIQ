@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSeller } from "../context/SellerContext";
+import { MessageSquare } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -18,7 +19,7 @@ export default function Customer() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="💬" title="Customer Agent" subtitle="Reviews, sentiment & returns" accent="#f59e0b" soft="#fef3c7" />
+      <AgentHeader icon={<MessageSquare size={22} />} title="Customer Agent" subtitle="Reviews, sentiment & returns" accent="#f59e0b" soft="#fef3c7" />
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <KpiCard label="Total Reviews" value={sent.total_reviews || 0} accent="#f59e0b" />
         <KpiCard label="Avg Rating" value={sent.avg_rating ?? "—"} accent="#f59e0b" />

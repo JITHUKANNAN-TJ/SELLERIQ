@@ -2,20 +2,23 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate, Outlet } from "react-router-dom";
 import { api } from "../services/api";
 import { useSeller } from "../context/SellerContext";
-import { Moon, Sun, Upload, LayoutDashboard } from "lucide-react";
+import { Moon, Sun, Upload, LayoutDashboard, DollarSign, Megaphone, Package, MessageSquare, Brain, ShieldCheck, Building2, History as HistoryIcon, Settings as SettingsIcon, Sparkles } from "lucide-react";
 
 const AGENTS = [
-  { to: "/finance", label: "Finance Agent", color: "finance", icon: "💰" },
-  { to: "/marketing", label: "Marketing Agent", color: "marketing", icon: "📣" },
-  { to: "/inventory", label: "Inventory Agent", color: "inventory", icon: "📦" },
-  { to: "/customer", label: "Customer Agent", color: "customer", icon: "💬" },
-  { to: "/analyst", label: "Business Analyst", color: "analyst", icon: "🧠" },
-  { to: "/verification", label: "Verification Layer", color: "verify", icon: "✅" },
+  { to: "/finance", label: "Finance Agent", color: "finance", icon: <DollarSign size={16} /> },
+  { to: "/marketing", label: "Marketing Agent", color: "marketing", icon: <Megaphone size={16} /> },
+  { to: "/inventory", label: "Inventory Agent", color: "inventory", icon: <Package size={16} /> },
+  { to: "/customer", label: "Customer Agent", color: "customer", icon: <MessageSquare size={16} /> },
+  { to: "/analyst", label: "Business Analyst", color: "analyst", icon: <Brain size={16} /> },
+  { to: "/verification", label: "Verification Layer", color: "verify", icon: <ShieldCheck size={16} /> },
 ];
 
 const TOOLS = [
   { to: "/upload", label: "Upload Data", icon: Upload },
-  { to: "/analyze", label: "Ask SELLERIQ", icon: LayoutDashboard },
+  { to: "/analyze", label: "Ask SELLERIQ", icon: Sparkles },
+  { to: "/onboard", label: "Onboard", icon: Building2 },
+  { to: "/history", label: "History", icon: HistoryIcon },
+  { to: "/settings", label: "Settings", icon: SettingsIcon },
 ];
 
 export default function AppShell() {
@@ -35,7 +38,7 @@ export default function AppShell() {
         </div>
         <nav className="flex-1 overflow-y-auto p-3 space-y-1">
           <div className="text-[10px] uppercase tracking-wider text-zinc-400 px-2 pt-2 pb-1">Overview</div>
-          <NavItem to="/" label="Dashboard" icon="🎯" color="zinc" />
+          <NavItem to="/" label="Dashboard" icon={<LayoutDashboard size={16} />} color="zinc" />
           <div className="text-[10px] uppercase tracking-wider text-zinc-400 px-2 pt-3 pb-1">Agents</div>
           {AGENTS.map((a) => (
             <NavItem key={a.to} to={a.to} label={a.label} icon={a.icon} color={a.color} />

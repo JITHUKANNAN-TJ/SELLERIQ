@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { api } from "../services/api";
 import { useSeller } from "../context/SellerContext";
+import { LayoutDashboard } from "lucide-react";
 import KpiCard from "../components/ui/KpiCard";
 import { Card, CardHeader } from "../components/ui/Card";
 import { Loading, EmptyState } from "../components/ui/Loading";
@@ -43,7 +44,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="🎯" title="Business Overview" subtitle={`${seller.name} · ${seller.business_type}`} accent="#10b981" soft="#d1fae5" />
+      <AgentHeader icon={<LayoutDashboard size={22} />} title="Business Overview" subtitle={`${seller.name} · ${seller.business_type}`} accent="#10b981" soft="#d1fae5" />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <KpiCard label="Revenue" value={`₹${money(s.revenue)}`} accent="#10b981" />

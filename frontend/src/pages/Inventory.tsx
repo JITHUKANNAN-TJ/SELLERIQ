@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSeller } from "../context/SellerContext";
+import { Package } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -20,7 +21,7 @@ export default function Inventory() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="📦" title="Inventory Agent" subtitle="Stock, demand & reorder" accent="#0ea5e9" soft="#e0f2fe" />
+      <AgentHeader icon={<Package size={22} />} title="Inventory Agent" subtitle="Stock, demand & reorder" accent="#0ea5e9" soft="#e0f2fe" />
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-soft border border-zinc-200 dark:border-zinc-800 p-5">
           <div className="text-xs uppercase text-zinc-500">Low Stock Items</div>

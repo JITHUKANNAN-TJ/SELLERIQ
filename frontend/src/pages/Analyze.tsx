@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSeller } from "../context/SellerContext";
+import { Sparkles } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -38,7 +39,7 @@ export default function Analyze() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="🤖" title="Ask SELLERIQ" subtitle="Multi-agent analysis" accent="#6366f1" soft="#e0e7ff" />
+      <AgentHeader icon={<Sparkles size={22} />} title="Ask SELLERIQ" subtitle="Multi-agent analysis" accent="#6366f1" soft="#e0e7ff" />
       <Card>
         <CardHeader title="Your question" subtitle="The orchestrator will route to the right agents" accent="#6366f1" />
         <div className="p-5 space-y-3">
@@ -106,7 +107,7 @@ export default function Analyze() {
             <div className="p-5">
               {result.verification?.issues?.length ? (
                 <ul className="space-y-1 text-sm text-amber-600">
-                  {result.verification.issues.map((x: string, i: number) => <li key={i}>⚠ {x}</li>)}
+                  {result.verification.issues.map((x: string, i: number) => <li key={i}>Warning: {x}</li>)}
                 </ul>
               ) : (
                 <p className="text-sm text-emerald-600">All checks passed. No issues detected.</p>

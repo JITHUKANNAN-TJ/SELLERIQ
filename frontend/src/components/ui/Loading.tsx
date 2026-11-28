@@ -10,7 +10,7 @@ export function Loading({ text = "Loading..." }: { text?: string }) {
 export function EmptyState({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="text-center py-12 text-zinc-500">
-      <div className="text-4xl mb-2">📭</div>
+      <div className="text-3xl mb-2 opacity-40">—</div>
       <div className="font-medium">{title}</div>
       {hint && <div className="text-xs mt-1">{hint}</div>}
     </div>

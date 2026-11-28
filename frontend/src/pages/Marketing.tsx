@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSeller } from "../context/SellerContext";
+import { Megaphone } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -20,7 +21,7 @@ export default function Marketing() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="📣" title="Marketing Agent" subtitle="Campaigns, listings & conversions" accent="#8b5cf6" soft="#ede9fe" />
+      <AgentHeader icon={<Megaphone size={22} />} title="Marketing Agent" subtitle="Campaigns, listings & conversions" accent="#8b5cf6" soft="#ede9fe" />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader title="Listing Quality Scores" subtitle="Heuristic score per product" accent="#8b5cf6" />

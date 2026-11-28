@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSeller } from "../context/SellerContext";
+import { ShieldCheck } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -15,7 +16,7 @@ export default function Verification() {
   // Verification is populated after an analysis; show a status summary.
   return (
     <div className="space-y-6">
-      <AgentHeader icon="✅" title="Verification Layer" subtitle="Reliability & control checks" accent="#64748b" soft="#f1f5f9" />
+      <AgentHeader icon={<ShieldCheck size={22} />} title="Verification Layer" subtitle="Reliability & control checks" accent="#64748b" soft="#f1f5f9" />
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <KpiCard label="Data Sources" value={4} accent="#64748b" />
         <KpiCard label="Checks" value="Revenue, Expenses, Missing Data" accent="#64748b" />

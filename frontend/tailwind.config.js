@@ -4,6 +4,9 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
+      },
       colors: {
         finance: { DEFAULT: "#10b981", soft: "#d1fae5", border: "#6ee7b7" },
         marketing: { DEFAULT: "#8b5cf6", soft: "#ede9fe", border: "#c4b5fd" },

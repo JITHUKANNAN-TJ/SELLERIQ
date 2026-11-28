@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useSeller } from "../context/SellerContext";
+import { DollarSign } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import KpiCard from "../components/ui/KpiCard";
 import { Card, CardHeader } from "../components/ui/Card";
@@ -23,7 +24,7 @@ export default function Finance() {
 
   return (
     <div className="space-y-6">
-      <AgentHeader icon="💰" title="Finance Agent" subtitle="Profit, costs & margins" accent="#10b981" soft="#d1fae5" />
+      <AgentHeader icon={<DollarSign size={22} />} title="Finance Agent" subtitle="Profit, costs & margins" accent="#10b981" soft="#d1fae5" />
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <KpiCard label="Revenue" value={`₹${money(s.revenue)}`} accent="#10b981" />
         <KpiCard label="Expenses" value={`₹${money(s.expenses)}`} accent="#ef4444" />

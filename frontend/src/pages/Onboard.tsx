@@ -1,3 +1,4 @@
+import { Building2 } from "lucide-react";
 import { useState } from "react";
 import { useSeller } from "../context/SellerContext";
 import { useNavigate } from "react-router-dom";
@@ -29,7 +30,7 @@ export default function Onboard() {
 
   return (
     <div className="max-w-xl mx-auto space-y-6">
-      <AgentHeader icon="🏢" title="Onboard Your Business" subtitle="Tell us about your store" accent="#64748b" soft="#f1f5f9" />
+      <AgentHeader icon={<Building2 size={22} />} title="Onboard Your Business" subtitle="Tell us about your store" accent="#64748b" soft="#f1f5f9" />
       <Card>
         <CardHeader title="Business Profile" accent="#64748b" />
         <div className="p-5 space-y-4">
