@@ -1,0 +1,11 @@
+category,amount,date,description
+advertising,5000,2026-10-01,Facebook ads
+shipping,1200,2026-10-02,Courier fees
+marketplace_fee,1800,2026-10-03,Platform commission
+advertising,3000,2026-10-05,Instagram ads
+discount,1500,2026-10-06,Discounts given
+shipping,900,2026-10-08,Courier fees
+marketplace_fee,2200,2026-10-10,Platform commission
+advertising,4000,2026-10-12,Google ads
+packaging,600,2026-10-13,Packaging material
+shipping,1100,2026-10-15,Courier fees

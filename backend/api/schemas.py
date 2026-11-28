@@ -1,0 +1,22 @@
+from pydantic import BaseModel
+from typing import Optional, List
+
+
+class SellerOnboard(BaseModel):
+    name: str
+    business_type: str = "general"
+    sales_channels: str = ""
+    goals: str = ""
+    challenges: str = ""
+    report_frequency: str = "weekly"
+    automation_level: str = "recommendations"
+
+
+class AnalyzeRequest(BaseModel):
+    seller_id: int
+    question: str
+
+
+class ApprovalRequest(BaseModel):
+    recommendation_id: int
+    status: str  # approved/rejected

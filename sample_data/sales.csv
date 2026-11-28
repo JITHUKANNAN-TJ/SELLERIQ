@@ -1,0 +1,16 @@
+order_id,product_id,product_name,quantity,revenue,date
+O1,P1,Cotton T-Shirt,2,900,2026-10-01
+O2,P2,Denim Jeans,1,1200,2026-10-02
+O3,P1,Cotton T-Shirt,3,1350,2026-10-03
+O4,P3,Hoodie,1,1500,2026-10-04
+O5,P2,Denim Jeans,2,2400,2026-10-05
+O6,P4,Summer Dress,1,800,2026-10-06
+O7,P1,Cotton T-Shirt,1,450,2026-10-07
+O8,P3,Hoodie,2,3000,2026-10-08
+O9,P5,Winter Jacket,1,2500,2026-10-09
+O10,P4,Summer Dress,2,1600,2026-10-10
+O11,P2,Denim Jeans,1,1200,2026-10-11
+O12,P1,Cotton T-Shirt,4,1800,2026-10-12
+O13,P6,Scarf,3,900,2026-10-13
+O14,P3,Hoodie,1,1500,2026-10-14
+O15,P4,Summer Dress,1,800,2026-10-15
