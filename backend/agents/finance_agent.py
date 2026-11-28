@@ -1,4 +1,4 @@
-from ..services import analytics, llm
+from ..services import analytics, llm, web_search
 
 
 def run(data, seller_profile=None):
@@ -23,19 +23,35 @@ def run(data, seller_profile=None):
         top_cat = max(breakdown, key=lambda k: breakdown[k])
         findings.append(f"Largest expense category: {top_cat} ({breakdown[top_cat]})")
 
-    # AI narrative
+    # Web research
+    bt = (seller_profile or {}).get("business_type", "general")
+    web_results = []
+    web_context = ""
+    try:
+        q1 = f"{bt} profit margin benchmark"
+        q2 = f"{bt} advertising cost per acquisition"
+        web_results = web_search.search_many([q1, q2], max_results=4)
+        web_context = web_search.format_results(web_results)
+    except Exception:
+        web_context = ""
+
     ai_narrative = None
     if llm.is_available():
         prompt = (
-            "You are a financial analyst. Given these financial findings, write a 3-4 sentence narrative "
-            "explaining the profitability situation and 2-3 actionable suggestions. Return JSON with keys: "
-            "narrative (string), suggestions (list of strings).\n\n"
-            f"Findings: {findings}\nSummary: {summary}"
+            "You are a financial analyst. Given these financial findings AND real-time web research, "
+            "write a 3-4 sentence narrative explaining the profitability situation and 2-3 actionable suggestions. "
+            "Reference web research where relevant. Return JSON with keys: "
+            "narrative (string), suggestions (list of strings), web_insights (list of strings).\n\n"
+            f"Findings: {findings}\nSummary: {summary}\nWeb research:\n{web_context}"
         )
-        res = llm.generate_json(prompt, "E-commerce financial analyst.")
+        res = web_search.grounded_json(prompt, "E-commerce financial analyst.", web_context=web_context)
         if res:
             ai_narrative = res.get("narrative")
             findings = findings + [f"AI suggestion: {s}" for s in res.get("suggestions", [])]
+            for w in res.get("web_insights", []) or []:
+                findings.append(f"Web insight: {w}")
+
+    sources = [r.get("url") for r in web_results if r.get("url")]
 
     return {
         "agent": "Finance Agent",
@@ -45,10 +61,13 @@ def run(data, seller_profile=None):
         "low_margin_products": low_margin,
         "findings": findings,
         "ai_narrative": ai_narrative,
+        "web_findings": web_results,
+        "sources": sources,
         "evidence": {
             "sales_rows": len(sales),
             "expense_rows": len(expenses),
             "product_rows": len(products),
+            "web_results": len(web_results),
         },
         "ai_powered": llm.is_available(),
     }

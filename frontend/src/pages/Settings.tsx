@@ -9,8 +9,25 @@ import { api } from "../services/api";
 export default function Settings() {
   const { seller, theme, toggleTheme } = useSeller();
   const [status, setStatus] = useState<any>(null);
-  useEffect(() => { api.aiStatus().then(setStatus).catch(() => setStatus({ available: false })); }, []);
+  const [webResearch, setWebResearch] = useState(true);
+  const [savingWeb, setSavingWeb] = useState(false);
+  useEffect(() => {
+    api.aiStatus().then(setStatus).catch(() => setStatus({ available: false }));
+    api.webResearch().then((r) => setWebResearch(r.enabled)).catch(() => {});
+  }, []);
   if (!seller) return <EmptyState title="No seller profile" />;
+
+  const toggleWeb = async () => {
+    setSavingWeb(true);
+    try {
+      const r = await api.setWebResearch(!webResearch);
+      setWebResearch(r.enabled);
+    } catch {
+      // keep previous state on failure
+    } finally {
+      setSavingWeb(false);
+    }
+  };
 
   return (
     <div className="space-y-6 max-w-2xl">
@@ -44,6 +61,25 @@ export default function Settings() {
               </ol>
             </div>
           )}
+        </div>
+      </Card>
+      <Card>
+        <CardHeader title="Web Research" subtitle="Real-time internet research for every agent" accent="#64748b" />
+        <div className="p-5 flex items-center justify-between gap-4">
+          <div className="text-sm">
+            <div className="font-medium">{webResearch ? "Enabled" : "Disabled"}</div>
+            <div className="text-xs text-zinc-500 mt-1">
+              Agents search live web sources (results cached for 1 hour) and cite them in every analysis.
+            </div>
+          </div>
+          <button
+            onClick={toggleWeb}
+            disabled={savingWeb}
+            className={`relative w-12 h-6 rounded-full transition-colors disabled:opacity-50 ${webResearch ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-700"}`}
+            aria-label="Toggle web research"
+          >
+            <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform ${webResearch ? "translate-x-6" : ""}`} />
+          </button>
         </div>
       </Card>
       <Card>

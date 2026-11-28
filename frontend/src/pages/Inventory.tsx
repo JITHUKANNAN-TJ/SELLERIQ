@@ -7,7 +7,7 @@ import AgentHeader from "../components/ui/AgentHeader";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function Inventory() {
-  const { seller, dashboard, refreshDashboard, loading } = useSeller();
+  const { seller, dashboard, refreshDashboard, loading, lastAnalysis } = useSeller();
   useEffect(() => { if (seller && !dashboard) refreshDashboard(seller.id); }, [seller]);
   if (!seller) return <EmptyState title="No seller profile" />;
   if (loading && !dashboard) return <Loading />;
@@ -88,6 +88,21 @@ export default function Inventory() {
         </Card>
       </div>
 
+      <Card>
+        <CardHeader title="Web Research" subtitle="Live sources consulted" accent="#0ea5e9" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.inventory?.web_findings?.length ? (
+            <ul className="space-y-2">
+              {lastAnalysis.agent_results.inventory.web_findings.slice(0, 6).map((w: any, i: number) => (
+                <li key={i} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  <div className="font-medium text-xs">{w.title}</div>
+                  {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="text-xs text-sky-600 hover:underline break-all">{w.url}</a>}
+                </li>
+              ))}
+            </ul>
+          ) : "Run an analysis to see web research."}
+        </div>
+      </Card>
       <Card>
         <CardHeader title="Reorder Suggestions" subtitle="Recommended reorder quantities" accent="#0ea5e9" />
         <div className="p-4">

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from sqlalchemy.orm import Session
 from ..database import get_db, models
 from ..database import db as dbmod
-from .schemas import SellerOnboard, AnalyzeRequest, ApprovalRequest
+from .schemas import SellerOnboard, AnalyzeRequest, ApprovalRequest, WebResearchRequest
 from ..services import data_processor
 from ..workflows import seller_workflow
 import json
@@ -127,6 +127,9 @@ def manual_entry(seller_id: int, file_type: str = Form(...), payload: str = Form
 
 @router.post("/analyze")
 def analyze(payload: AnalyzeRequest, db: Session = Depends(get_db)):
+    if payload.refresh:
+        from ..services import web_search
+        web_search.clear_cache()
     result = seller_workflow.run_workflow(payload.seller_id, payload.question)
     # store analysis
     a = models.Analysis(seller_id=payload.seller_id, question=payload.question, result=result["final"])
@@ -197,3 +200,15 @@ def get_seller(seller_id: int, db: Session = Depends(get_db)):
 def ai_status():
     from ..services import llm
     return llm.status()
+
+
+@router.get("/ai/web-research")
+def get_web_research():
+    from ..services import web_search
+    return {"enabled": web_search.is_enabled()}
+
+
+@router.post("/ai/web-research")
+def set_web_research(payload: WebResearchRequest):
+    from ..services import web_search
+    return {"enabled": web_search.set_enabled(payload.enabled)}

@@ -62,6 +62,21 @@ export default function Marketing() {
         </div>
       </Card>
       <Card>
+        <CardHeader title="Web Research" subtitle="Live sources consulted" accent="#8b5cf6" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.marketing?.web_findings?.length ? (
+            <ul className="space-y-2">
+              {lastAnalysis.agent_results.marketing.web_findings.slice(0, 6).map((w: any, i: number) => (
+                <li key={i} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  <div className="font-medium text-xs">{w.title}</div>
+                  {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="text-xs text-violet-600 hover:underline break-all">{w.url}</a>}
+                </li>
+              ))}
+            </ul>
+          ) : "Run an analysis to see web research."}
+        </div>
+      </Card>
+      <Card>
         <CardHeader title="AI Suggestions" subtitle="From latest analysis" accent="#8b5cf6" />
         <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
           {lastAnalysis?.agent_results?.marketing?.ai_suggestions ? (

@@ -28,12 +28,15 @@ export const api = {
     fd.append("file", file);
     return request(`/upload/${sellerId}`, { method: "POST", body: fd });
   },
-  analyze: (sellerId: number, question: string) =>
-    request("/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ seller_id: sellerId, question }) }),
+  analyze: (sellerId: number, question: string, refresh = false) =>
+    request("/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ seller_id: sellerId, question, refresh }) }),
   dashboard: (sellerId: number) => request(`/dashboard/${sellerId}`),
   analyses: (sellerId: number) => request(`/analyses/${sellerId}`),
   loadSample: (sellerId: number) => request(`/load-sample/${sellerId}`, { method: "POST" }),
   aiStatus: () => request("/ai/status"),
+  webResearch: () => request("/ai/web-research"),
+  setWebResearch: (enabled: boolean) =>
+    request("/ai/web-research", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled }) }),
   approve: (recId: number, status: string) =>
     request("/approvals", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ recommendation_id: recId, status }) }),
 };

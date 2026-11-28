@@ -82,6 +82,21 @@ export default function Analyst() {
           </div>
         </Card>
         <Card>
+          <CardHeader title="Web Research" subtitle="Live sources consulted" accent="#6366f1" />
+          <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+            {lastAnalysis?.agent_results?.analyst?.web_findings?.length ? (
+              <ul className="space-y-2">
+                {lastAnalysis.agent_results.analyst.web_findings.slice(0, 6).map((w: any, i: number) => (
+                  <li key={i} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                    <div className="font-medium text-xs">{w.title}</div>
+                    {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="text-xs text-indigo-600 hover:underline break-all">{w.url}</a>}
+                  </li>
+                ))}
+              </ul>
+            ) : "Run an analysis to see web research."}
+          </div>
+        </Card>
+        <Card>
           <CardHeader title="Financial Health" subtitle="Key metrics" accent="#6366f1" />
           <div className="p-4 space-y-3 text-sm">
             <div className="flex justify-between"><span>Revenue</span><span className="font-medium">₹{s.revenue?.toLocaleString()}</span></div>

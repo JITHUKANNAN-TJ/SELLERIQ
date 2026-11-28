@@ -80,9 +80,12 @@ def run(question, data, seller_profile=None):
 
     # build unified response
     all_findings = []
+    all_sources = []
     for k, v in agent_results.items():
         if isinstance(v, dict) and "findings" in v:
             all_findings.extend(v["findings"])
+        if isinstance(v, dict):
+            all_sources.extend(v.get("sources", []) or [])
 
     return {
         "question": question,
@@ -91,5 +94,6 @@ def run(question, data, seller_profile=None):
         "analyst": analyst,
         "verification": ver,
         "findings": all_findings,
+        "sources": list(set(all_sources)),
         "ai_powered": llm.is_available(),
     }

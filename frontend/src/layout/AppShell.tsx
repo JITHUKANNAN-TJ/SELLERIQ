@@ -68,7 +68,7 @@ export default function AppShell() {
           {seller ? (
             <div className="text-xs text-zinc-500">{seller.name} · {seller.business_type}</div>
           ) : (
-            <button onClick={() => navigate("/onboard")} className="text-xs text-finance font-medium">Onboard →</button>
+            <button onClick={() => navigate("/onboard")} className="text-xs text-finance font-medium">Onboard -&gt;</button>
           )}
         </div>
       </aside>

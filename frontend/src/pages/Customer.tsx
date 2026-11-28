@@ -74,6 +74,21 @@ export default function Customer() {
         </div>
       </Card>
       <Card>
+        <CardHeader title="Web Research" subtitle="Live sources consulted" accent="#f59e0b" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.customer?.web_findings?.length ? (
+            <ul className="space-y-2">
+              {lastAnalysis.agent_results.customer.web_findings.slice(0, 6).map((w: any, i: number) => (
+                <li key={i} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  <div className="font-medium text-xs">{w.title}</div>
+                  {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="text-xs text-amber-600 hover:underline break-all">{w.url}</a>}
+                </li>
+              ))}
+            </ul>
+          ) : "Run an analysis to see web research."}
+        </div>
+      </Card>
+      <Card>
         <CardHeader title="Complaint Summary" subtitle="Actionable customer insights" accent="#f59e0b" />
         <div className="p-4">
           {complaints.length ? (

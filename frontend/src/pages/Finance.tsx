@@ -64,12 +64,30 @@ export default function Finance() {
       </div>
 
       <Card>
+        <CardHeader title="Web Research" subtitle="Live sources consulted" accent="#10b981" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.finance?.web_findings?.length ? (
+            <ul className="space-y-2">
+              {lastAnalysis.agent_results.finance.web_findings.slice(0, 6).map((w: any, i: number) => (
+                <li key={i} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  <div className="font-medium text-xs">{w.title}</div>
+                  {w.snippet && <div className="text-xs text-zinc-500">{w.snippet.slice(0, 120)}...</div>}
+                  {w.url && <a href={w.url} target="_blank" rel="noreferrer" className="text-xs text-emerald-600 hover:underline break-all">{w.url}</a>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            "Run an analysis to see web research."
+          )}
+        </div>
+      </Card>
+      <Card>
         <CardHeader title="AI Narrative" subtitle="From latest analysis" accent="#10b981" />
         <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
           {lastAnalysis?.agent_results?.finance?.ai_narrative || "Run an analysis on 'Ask SELLERIQ' to generate an AI narrative."}
           {lastAnalysis?.agent_results?.finance?.findings?.filter((f: string) => f.startsWith("AI suggestion:")).length > 0 && (
             <ul className="mt-2 space-y-1">
-              {lastAnalysis.agent_results.finance.findings.filter((f: string) => f.startsWith("AI suggestion:")).map((f: string, i: number) => <li key={i}>• {f.replace("AI suggestion: ", "")}</li>)}
+              {lastAnalysis.agent_results.finance.findings.filter((f: string) => f.startsWith("AI suggestion:")).map((f: string, i: number) => <li key={i}>- {f.replace("AI suggestion: ", "")}</li>)}
             </ul>
           )}
         </div>

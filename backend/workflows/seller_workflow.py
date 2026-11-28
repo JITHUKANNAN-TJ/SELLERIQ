@@ -48,6 +48,7 @@ def analyze_node(state: SellerState) -> SellerState:
         "analyst": result["analyst"],
         "verification": result["verification"],
         "agent_results": result["agent_results"],
+        "sources": result.get("sources", []),
         "ai_powered": result.get("ai_powered", False),
     }
     return state

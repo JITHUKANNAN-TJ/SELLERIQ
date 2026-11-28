@@ -16,6 +16,11 @@ class SellerOnboard(BaseModel):
 class AnalyzeRequest(BaseModel):
     seller_id: int
     question: str
+    refresh: bool = False
+
+
+class WebResearchRequest(BaseModel):
+    enabled: bool
 
 
 class ApprovalRequest(BaseModel):

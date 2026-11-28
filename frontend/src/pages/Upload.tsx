@@ -195,7 +195,7 @@ export default function Upload() {
         <Card>
           <CardHeader title="Preview" subtitle={`${preview.row_count} rows · detected: ${preview.detected_type} · ${preview.issue_count} issue(s)`} accent="#64748b" />
           <div className="p-5 space-y-3">
-            <div className="text-xs text-zinc-500">Column mapping: {Object.entries(preview.mapping || {}).map(([k, v]) => `${k}→${v}`).join(", ")}</div>
+            <div className="text-xs text-zinc-500">Column mapping: {Object.entries(preview.mapping || {}).map(([k, v]) => `${k}-${v}`).join(", ")}</div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>

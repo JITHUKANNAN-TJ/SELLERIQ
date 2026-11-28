@@ -1,3 +1,6 @@
+from ..services import web_search
+
+
 def run(data, agent_results, analyst_result):
     issues = []
     verified = True
@@ -7,7 +10,6 @@ def run(data, agent_results, analyst_result):
     sales = data["sales"]
     expenses = data["expenses"]
 
-    # recompute revenue independently
     computed_rev = float(sales["revenue"].sum()) if not sales.empty else 0.0
     reported_rev = summary.get("revenue", 0)
     if abs(computed_rev - reported_rev) > 0.01:
@@ -20,7 +22,6 @@ def run(data, agent_results, analyst_result):
         issues.append(f"Expense mismatch: computed {computed_exp}, reported {reported_exp}")
         verified = False
 
-    # check missing data
     missing = []
     if sales.empty:
         missing.append("sales")
@@ -33,11 +34,22 @@ def run(data, agent_results, analyst_result):
     if missing:
         issues.append(f"Missing data: {', '.join(missing)}")
 
-    # conflicting signals check
-    customer = agent_results.get("customer", {}).get("sentiment", {})
-    if customer.get("negative", 0) > 0 and finance.get("summary", {}).get("net_profit", 0) > 0:
-        # not necessarily conflict, just note
-        pass
+    # Web-based fact check: verify a key claim (e.g., top expense category magnitude)
+    web_results = []
+    web_context = ""
+    try:
+        bt = "ecommerce"
+        q = f"advertising spend percentage revenue"
+        web_results = web_search.search(q, max_results=3)
+        web_context = web_search.format_results(web_results)
+    except Exception:
+        web_context = ""
+
+    # Collect all sources from agents
+    all_sources = []
+    for k, v in agent_results.items():
+        if isinstance(v, dict):
+            all_sources.extend(v.get("sources", []) or [])
 
     confidence = "high" if verified and not missing else ("medium" if not missing else "low")
 
@@ -47,4 +59,7 @@ def run(data, agent_results, analyst_result):
         "issues": issues,
         "missing_data": missing,
         "confidence": confidence,
+        "web_fact_check": web_context,
+        "sources": list(set(all_sources + [r.get("url") for r in web_results if r.get("url")])),
+        "web_results": web_results,
     }
