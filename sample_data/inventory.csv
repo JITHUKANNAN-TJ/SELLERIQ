@@ -1,13 +1,13 @@
 product_id,product_name,stock,reorder_level
-P1,Cotton T-Shirt,12,20
-P2,Denim Jeans,45,15
-P3,Hoodie,8,10
-P4,Summer Dress,60,10
-P5,Winter Jacket,25,5
-P6,Scarf,100,5
-P7,Sports Shoes,18,10
-P8,Leather Belt,40,8
-P9,TechPro Wireless Earbuds,22,12
-P10,Organic Wild Honey,35,15
-P11,Handwoven Cotton Bag,50,20
-P12,Non-Slip Yoga Mat,15,8
+P1,SELLERIQ Cotton T-Shirt,12,20
+P2,SELLERIQ Denim Jeans,45,15
+P3,SELLERIQ Hoodie,8,10
+P4,SELLERIQ Summer Dress,60,10
+P5,SELLERIQ Winter Jacket,25,5
+P6,SELLERIQ Scarf,100,5
+P7,SELLERIQ Sports Shoes,18,10
+P8,SELLERIQ Leather Belt,40,8
+P9,SELLERIQ TechPro Wireless Earbuds,22,12
+P10,SELLERIQ Organic Wild Honey,35,15
+P11,SELLERIQ Handwoven Cotton Bag,50,20
+P12,SELLERIQ Non-Slip Yoga Mat,15,8
