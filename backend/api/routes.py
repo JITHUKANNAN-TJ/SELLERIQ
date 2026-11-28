@@ -29,26 +29,100 @@ def onboard(payload: SellerOnboard, db: Session = Depends(get_db)):
 
 
 @router.post("/upload/{seller_id}")
-async def upload(seller_id: int, file_type: str = Form(...), file: UploadFile = File(...), db: Session = Depends(get_db)):
+async def upload(seller_id: int, file_type: str = Form("auto"), mapping: str = Form(None), preview: bool = Form(False), file: UploadFile = File(...), db: Session = Depends(get_db)):
     seller = db.query(models.Seller).filter(models.Seller.id == seller_id).first()
     if not seller:
         raise HTTPException(404, "Seller not found")
     content = await file.read()
     df = data_processor.read_csv_bytes(content, file.filename)
+    # auto-map columns
+    auto_mapping = data_processor.auto_map_columns(df)
+    if mapping:
+        try:
+            import json
+            m = json.loads(mapping)
+            auto_mapping.update(m)
+        except Exception:
+            pass
+    df = data_processor.apply_mapping(df, auto_mapping)
+    # detect type
     ft = file_type.lower()
-    if ft == "sales":
-        n = data_processor.ingest_sales(db, seller_id, df)
-    elif ft == "expenses":
-        n = data_processor.ingest_expenses(db, seller_id, df)
-    elif ft == "inventory":
-        n = data_processor.ingest_inventory(db, seller_id, df)
-    elif ft == "reviews":
-        n = data_processor.ingest_reviews(db, seller_id, df)
-    elif ft == "products":
-        n = data_processor.ingest_products(db, seller_id, df)
-    else:
-        raise HTTPException(400, "Unknown file_type")
-    return {"file_type": ft, "rows_ingested": n}
+    if ft == "auto":
+        ft = data_processor.detect_file_type(df)
+    if ft not in data_processor.INGESTERS:
+        raise HTTPException(400, f"Unknown file type: {ft}")
+    validation = data_processor.validate_rows(df, ft)
+    preview_info = data_processor.preview_dataframe(df, ft, None)
+    if preview:
+        return {
+            "file_type": ft,
+            "detected_type": data_processor.detect_file_type(df),
+            "columns": list(df.columns),
+            "mapping": auto_mapping,
+            "row_count": len(df),
+            "preview": df.head(8).fillna("").to_dict(orient="records"),
+            "issues": validation,
+            "issue_count": len(validation),
+        }
+    # ingest
+    # drop rows with missing required fields? We'll ingest all but report issues
+    n = data_processor.INGESTERS[ft](db, seller_id, df)
+    return {"file_type": ft, "rows_ingested": n, "issues": validation, "issue_count": len(validation)}
+
+
+@router.get("/templates/{file_type}")
+def template(file_type: str):
+    import io, csv
+    templates = {
+        "sales": (["order_id", "product_id", "product_name", "quantity", "revenue", "date"], [["O1", "P1", "Cotton T-Shirt", "2", "900", "2026-10-01"]]),
+        "expenses": (["category", "amount", "date", "description"], [["advertising", "5000", "2026-10-01", "Facebook ads"]]),
+        "inventory": (["product_id", "product_name", "stock", "reorder_level"], [["P1", "Cotton T-Shirt", "12", "20"]]),
+        "reviews": (["product_id", "product_name", "rating", "text", "date"], [["P1", "Cotton T-Shirt", "4", "Good quality", "2026-10-01"]]),
+        "products": (["product_id", "name", "category", "cost", "price"], [["P1", "Cotton T-Shirt", "Apparel", "200", "450"]]),
+    }
+    if file_type not in templates:
+        raise HTTPException(400, "Unknown type")
+    headers, rows = templates[file_type]
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(headers)
+    for r in rows:
+        w.writerow(r)
+    from fastapi.responses import StreamingResponse
+    return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv", headers={"Content-Disposition": f"attachment; filename={file_type}_template.csv"})
+
+
+@router.post("/load-sample/{seller_id}")
+def load_sample(seller_id: int, db: Session = Depends(get_db)):
+    seller = db.query(models.Seller).filter(models.Seller.id == seller_id).first()
+    if not seller:
+        raise HTTPException(404, "Seller not found")
+    import os, pandas as pd
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "sample_data")
+    counts = {}
+    for ft, fn in [("products", "products.csv"), ("sales", "sales.csv"), ("expenses", "expenses.csv"), ("inventory", "inventory.csv"), ("reviews", "reviews.csv")]:
+        path = os.path.join(base, fn)
+        if not os.path.exists(path):
+            continue
+        df = pd.read_csv(path)
+        n = data_processor.INGESTERS[ft](db, seller_id, df)
+        counts[ft] = n
+    return {"loaded": counts}
+
+
+@router.post("/manual/{seller_id}")
+def manual_entry(seller_id: int, file_type: str = Form(...), payload: str = Form(...), db: Session = Depends(get_db)):
+    import json
+    import pandas as pd
+    seller = db.query(models.Seller).filter(models.Seller.id == seller_id).first()
+    if not seller:
+        raise HTTPException(404, "Seller not found")
+    data = json.loads(payload)
+    df = pd.DataFrame([data])
+    if file_type not in data_processor.INGESTERS:
+        raise HTTPException(400, "Unknown type")
+    n = data_processor.INGESTERS[file_type](db, seller_id, df)
+    return {"file_type": file_type, "rows_ingested": n}
 
 
 @router.post("/analyze")

@@ -32,6 +32,7 @@ export const api = {
     request("/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ seller_id: sellerId, question }) }),
   dashboard: (sellerId: number) => request(`/dashboard/${sellerId}`),
   analyses: (sellerId: number) => request(`/analyses/${sellerId}`),
+  loadSample: (sellerId: number) => request(`/load-sample/${sellerId}`, { method: "POST" }),
   aiStatus: () => request("/ai/status"),
   approve: (recId: number, status: string) =>
     request("/approvals", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ recommendation_id: recId, status }) }),
