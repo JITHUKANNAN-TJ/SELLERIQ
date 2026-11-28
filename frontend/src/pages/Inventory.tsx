@@ -89,6 +89,32 @@ export default function Inventory() {
       </div>
 
       <Card>
+        <CardHeader title="AI Action Plan" subtitle="Inventory decisions integrated with AI recommendations" accent="#0ea5e9" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {(lastAnalysis?.agent_results?.inventory?.recommendations || []).length > 0 && (
+            <ul className="space-y-2 mb-3">
+              {lastAnalysis.agent_results.inventory.recommendations.map((r: string, i: number) => (
+                <li key={`r${i}`} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">- {r}</li>
+              ))}
+            </ul>
+          )}
+          {(lastAnalysis?.agent_results?.inventory?.reorder_suggestions || []).length > 0 && (
+            <ul className="space-y-2">
+              {lastAnalysis.agent_results.inventory.reorder_suggestions.map((s: any, i: number) => (
+                <li key={`s${i}`} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  Reorder <span className="font-medium">{s.product_name}</span> → {s.suggested_reorder_qty} units
+                  {s.note ? <span className="text-amber-600"> {s.note}</span> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+          {(lastAnalysis?.agent_results?.inventory?.recommendations || []).length === 0 && (
+            <p>Run an analysis to generate an AI inventory action plan.</p>
+          )}
+        </div>
+      </Card>
+
+      <Card>
         <CardHeader title="Web Research" subtitle="Live sources consulted" accent="#0ea5e9" />
         <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
           {lastAnalysis?.agent_results?.inventory?.web_findings?.length ? (

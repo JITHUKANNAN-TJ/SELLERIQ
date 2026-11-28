@@ -1,7 +1,7 @@
 from ..services import analytics, llm, web_search
 
 
-def run(data, seller_profile=None):
+def run(data, seller_profile=None, cross_context: dict = None):
     inventory = data["inventory"]
     sales = data["sales"]
     status = analytics.inventory_status(inventory, sales)
@@ -12,13 +12,25 @@ def run(data, seller_profile=None):
     if status["slow_moving"]:
         findings.append(f"{len(status['slow_moving'])} product(s) are slow-moving.")
 
+    low_margin = (cross_context or {}).get("low_margin_products") or []
+    low_margin_names = {str(p.get("product_name") or "") for p in low_margin if isinstance(p, dict)}
+
     suggestions = []
     for item in status["low_stock"]:
+        qty = max(10, int((item.get("avg_daily_sales") or 1) * 14))
+        note = ""
+        if low_margin and str(item.get("product_name") or "") in low_margin_names:
+            note = f" (margin risk {item.get('margin_pct')}% — prioritize promo/bundle before bulk reorder)"
         suggestions.append({
             "product_id": item["product_id"],
             "product_name": item["product_name"],
-            "suggested_reorder_qty": max(10, int((item.get("avg_daily_sales") or 1) * 14)),
+            "suggested_reorder_qty": qty,
+            "note": note,
         })
+
+    ai_recommendations = list((cross_context or {}).get("ai_recommendations") or [])
+    for r in ai_recommendations:
+        findings.append(f"AI recommendation: {r}")
 
     # Web research
     bt = (seller_profile or {}).get("business_type", "general")
@@ -34,11 +46,15 @@ def run(data, seller_profile=None):
 
     ai_insights = None
     if llm.is_available():
+        cross_ctx = ""
+        if low_margin:
+            cross_ctx = f"Cross-agent context - products with low profit margin (from finance): {low_margin}\n"
         prompt = (
-            "You are an inventory/operations analyst. Given the inventory status AND real-time web research, "
+            "You are an inventory/operations analyst. Given the inventory status, real-time web research AND cross-agent context, "
             "return JSON with keys: reorder_advice (list of strings), supplier_tips (list of strings), "
             "demand_forecast (string), web_insights (list of strings).\n\n"
-            f"Low stock: {status['low_stock']}\nSlow moving: {status['slow_moving']}\nWeb research:\n{web_context}"
+            f"Low stock: {status['low_stock']}\nSlow moving: {status['slow_moving']}\nCross-agent context:\n{cross_ctx}"
+            f"Web research:\n{web_context}"
         )
         res = web_search.grounded_json(prompt, "E-commerce inventory and operations analyst.", web_context=web_context)
         if res:
@@ -54,6 +70,7 @@ def run(data, seller_profile=None):
         "slow_moving": status["slow_moving"],
         "reorder_suggestions": suggestions,
         "ai_insights": ai_insights,
+        "recommendations": ai_recommendations,
         "findings": findings,
         "web_findings": web_results,
         "sources": sources,

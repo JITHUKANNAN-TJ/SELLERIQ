@@ -70,10 +70,27 @@ def run(question, data, seller_profile=None):
     # run selected agents (parallel-ish; sync but ordered)
     for key in selected:
         mod = AGENT_MAP[key]
-        agent_results[key] = mod.run(data, seller_profile)
+        cross = {}
+        if key == "inventory":
+            fin = agent_results.get("finance")
+            if fin:
+                cross["low_margin_products"] = fin.get("low_margin_products") or []
+            mkt = agent_results.get("marketing")
+            if mkt and isinstance(mkt.get("ai_suggestions"), dict):
+                cross["ai_recommendations"] = mkt.get("ai_suggestions", {}).get("listing_improvements", []) or []
+            agent_results[key] = mod.run(data, seller_profile, cross)
+        else:
+            agent_results[key] = mod.run(data, seller_profile)
 
     analyst = analyst_agent.run(data, agent_results, seller_profile)
     agent_results["analyst"] = analyst
+
+    # Integrate analyst recommendations into the inventory action plan
+    inv_res = agent_results.get("inventory")
+    analyst_recs = analyst.get("ai_recommendations") or []
+    if inv_res is not None and analyst_recs:
+        inv_res["recommendations"] = list(inv_res.get("recommendations") or []) + list(analyst_recs)
+        inv_res["findings"].append(f"{len(analyst_recs)} AI recommendation(s) integrated into the inventory action plan.")
 
     ver = verification.run(data, agent_results, analyst)
     agent_results["verification"] = ver
