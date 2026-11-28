@@ -12,6 +12,10 @@ products=[
  ("P6","Scarf","Accessories",100,300),
  ("P7","Sports Shoes","Footwear",800,2200),
  ("P8","Leather Belt","Accessories",150,600),
+ ("P9","TechPro Wireless Earbuds","Electronics",300,899),
+ ("P10","Organic Wild Honey","Grocery",120,350),
+ ("P11","Handwoven Cotton Bag","Handmade",150,450),
+ ("P12","Non-Slip Yoga Mat","Fitness",80,250),
 ]
 with open(os.path.join(base,"products.csv"),"w",newline="") as f:
     w=csv.writer(f); w.writerow(["product_id","name","category","cost","price"])
@@ -32,7 +36,7 @@ for day in range(1,31):
 with open(os.path.join(base,"sales.csv"),"w",newline="") as f:
     w=csv.writer(f); w.writerow(["order_id","product_id","product_name","quantity","revenue","date"]); w.writerows(rows)
 
-cats=[("advertising",4000),("shipping",900),("marketplace_fee",1800),("packaging",400),("discount",600)]
+cats=[("advertising",4000),("shipping",900),("marketplace_fee",1800),("packaging",400),("discount",600),("influencer",1500)]
 erows=[]
 for day in range(1,31,3):
     for c,amt in cats:
@@ -40,8 +44,8 @@ for day in range(1,31,3):
 with open(os.path.join(base,"expenses.csv"),"w",newline="") as f:
     w=csv.writer(f); w.writerow(["category","amount","date","description"]); w.writerows(erows)
 
-stock_map={"P1":12,"P2":45,"P3":8,"P4":60,"P5":25,"P6":100,"P7":18,"P8":40}
-reorder_map={"P1":20,"P2":15,"P3":10,"P4":10,"P5":5,"P6":5,"P7":10,"P8":8}
+stock_map={"P1":12,"P2":45,"P3":8,"P4":60,"P5":25,"P6":100,"P7":18,"P8":40,"P9":22,"P10":35,"P11":50,"P12":15}
+reorder_map={"P1":20,"P2":15,"P3":10,"P4":10,"P5":5,"P6":5,"P7":10,"P8":8,"P9":12,"P10":15,"P11":20,"P12":8}
 with open(os.path.join(base,"inventory.csv"),"w",newline="") as f:
     w=csv.writer(f); w.writerow(["product_id","product_name","stock","reorder_level"])
     for pid in name_map:
@@ -64,6 +68,11 @@ review_texts=[
  ("P7","Sports Shoes",4,"Comfortable but runs half size small"),
  ("P7","Sports Shoes",2,"Sole started peeling after a week"),
  ("P8","Leather Belt",5,"Good quality leather, fast shipping"),
+ ("P9","TechPro Wireless Earbuds",4,"Great sound, comfortable fit"),
+ ("P9","TechPro Wireless Earbuds",2,"Ear tips fell out after a week"),
+ ("P10","Organic Wild Honey",5,"Pure and delicious, family loved it"),
+ ("P11","Handwoven Cotton Bag",4,"Sturdy and beautiful weave"),
+ ("P12","Non-Slip Yoga Mat",3,"Good grip but thicker than expected"),
 ]
 rrows=[]
 for (pid,name,rating,text) in review_texts:

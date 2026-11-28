@@ -1,17 +1,22 @@
 product_id,product_name,rating,text,date
-P1,Cotton T-Shirt,4,Good quality cotton but size small,2026-10-20
-P1,Cotton T-Shirt,3,Size smaller than expected,2026-10-07
-P1,Cotton T-Shirt,5,"Love the fabric, fits great after sizing up",2026-10-23
-P2,Denim Jeans,5,Excellent fit and great quality,2026-10-11
-P2,Denim Jeans,4,Great value for money,2026-10-07
+P1,Cotton T-Shirt,4,Good quality cotton but size small,2026-10-11
+P1,Cotton T-Shirt,3,Size smaller than expected,2026-10-08
+P1,Cotton T-Shirt,5,"Love the fabric, fits great after sizing up",2026-10-09
+P2,Denim Jeans,5,Excellent fit and great quality,2026-10-13
+P2,Denim Jeans,4,Great value for money,2026-10-05
 P3,Hoodie,2,Poor stitching and late delivery,2026-10-22
 P3,Hoodie,1,"Terrible quality, returning",2026-10-21
-P3,Hoodie,3,Warm but stitching came loose,2026-10-28
-P4,Summer Dress,4,Nice color and material,2026-10-09
-P4,Summer Dress,2,Color different from image,2026-10-17
-P5,Winter Jacket,3,Good warmth but packaging damaged,2026-10-16
-P5,Winter Jacket,5,"Very warm, excellent for winter",2026-10-09
-P6,Scarf,5,"Perfect gift, soft material",2026-10-29
-P7,Sports Shoes,4,Comfortable but runs half size small,2026-10-30
-P7,Sports Shoes,2,Sole started peeling after a week,2026-10-28
-P8,Leather Belt,5,"Good quality leather, fast shipping",2026-10-02
+P3,Hoodie,3,Warm but stitching came loose,2026-10-10
+P4,Summer Dress,4,Nice color and material,2026-10-15
+P4,Summer Dress,2,Color different from image,2026-10-11
+P5,Winter Jacket,3,Good warmth but packaging damaged,2026-10-30
+P5,Winter Jacket,5,"Very warm, excellent for winter",2026-10-25
+P6,Scarf,5,"Perfect gift, soft material",2026-10-30
+P7,Sports Shoes,4,Comfortable but runs half size small,2026-10-03
+P7,Sports Shoes,2,Sole started peeling after a week,2026-10-01
+P8,Leather Belt,5,"Good quality leather, fast shipping",2026-10-15
+P9,TechPro Wireless Earbuds,4,"Great sound, comfortable fit",2026-10-20
+P9,TechPro Wireless Earbuds,2,Ear tips fell out after a week,2026-10-19
+P10,Organic Wild Honey,5,"Pure and delicious, family loved it",2026-10-04
+P11,Handwoven Cotton Bag,4,Sturdy and beautiful weave,2026-10-03
+P12,Non-Slip Yoga Mat,3,Good grip but thicker than expected,2026-10-18

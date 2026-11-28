@@ -1,51 +1,61 @@
 category,amount,date,description
-advertising,5105.87,2026-10-01,advertising
-shipping,673.26,2026-10-01,shipping
-marketplace_fee,1460.69,2026-10-01,marketplace fee
-packaging,422.81,2026-10-01,packaging
-discount,663.08,2026-10-01,discount
-advertising,3364.49,2026-10-04,advertising
-shipping,694.74,2026-10-04,shipping
-marketplace_fee,2221.51,2026-10-04,marketplace fee
-packaging,339.09,2026-10-04,packaging
-discount,634.03,2026-10-04,discount
-advertising,4286.52,2026-10-07,advertising
-shipping,856.38,2026-10-07,shipping
-marketplace_fee,1890.37,2026-10-07,marketplace fee
-packaging,405.47,2026-10-07,packaging
-discount,756.49,2026-10-07,discount
-advertising,3290.22,2026-10-10,advertising
-shipping,1016.74,2026-10-10,shipping
-marketplace_fee,1517.78,2026-10-10,marketplace fee
-packaging,374.99,2026-10-10,packaging
-discount,661.81,2026-10-10,discount
-advertising,3519.99,2026-10-13,advertising
-shipping,800.74,2026-10-13,shipping
-marketplace_fee,2072.01,2026-10-13,marketplace fee
-packaging,297.41,2026-10-13,packaging
-discount,584.98,2026-10-13,discount
-advertising,5196.29,2026-10-16,advertising
-shipping,1167.89,2026-10-16,shipping
-marketplace_fee,1339.12,2026-10-16,marketplace fee
-packaging,331.16,2026-10-16,packaging
-discount,515.47,2026-10-16,discount
-advertising,5039.82,2026-10-19,advertising
-shipping,1105.67,2026-10-19,shipping
-marketplace_fee,2209.61,2026-10-19,marketplace fee
-packaging,368.69,2026-10-19,packaging
-discount,476.79,2026-10-19,discount
-advertising,4800.99,2026-10-22,advertising
-shipping,1009.91,2026-10-22,shipping
-marketplace_fee,1920.61,2026-10-22,marketplace fee
-packaging,516.94,2026-10-22,packaging
-discount,655.43,2026-10-22,discount
-advertising,2818.78,2026-10-25,advertising
-shipping,1071.24,2026-10-25,shipping
-marketplace_fee,1583.33,2026-10-25,marketplace fee
-packaging,439.21,2026-10-25,packaging
-discount,758.01,2026-10-25,discount
-advertising,3122.3,2026-10-28,advertising
-shipping,692.33,2026-10-28,shipping
-marketplace_fee,1375.6,2026-10-28,marketplace fee
-packaging,412.77,2026-10-28,packaging
-discount,518.05,2026-10-28,discount
+advertising,4721.42,2026-10-01,advertising
+shipping,689.01,2026-10-01,shipping
+marketplace_fee,1466.92,2026-10-01,marketplace fee
+packaging,408.71,2026-10-01,packaging
+discount,470.47,2026-10-01,discount
+influencer,1215.14,2026-10-01,influencer
+advertising,3910.31,2026-10-04,advertising
+shipping,1102.22,2026-10-04,shipping
+marketplace_fee,1341.42,2026-10-04,marketplace fee
+packaging,473.93,2026-10-04,packaging
+discount,728.15,2026-10-04,discount
+influencer,1138.12,2026-10-04,influencer
+advertising,4365.15,2026-10-07,advertising
+shipping,921.92,2026-10-07,shipping
+marketplace_fee,1275.94,2026-10-07,marketplace fee
+packaging,302.38,2026-10-07,packaging
+discount,691.28,2026-10-07,discount
+influencer,1262.74,2026-10-07,influencer
+advertising,3775.39,2026-10-10,advertising
+shipping,889.93,2026-10-10,shipping
+marketplace_fee,2193.82,2026-10-10,marketplace fee
+packaging,496.59,2026-10-10,packaging
+discount,479.27,2026-10-10,discount
+influencer,1051.94,2026-10-10,influencer
+advertising,3737.01,2026-10-13,advertising
+shipping,1130.32,2026-10-13,shipping
+marketplace_fee,2107.94,2026-10-13,marketplace fee
+packaging,348.46,2026-10-13,packaging
+discount,670.77,2026-10-13,discount
+influencer,1707.45,2026-10-13,influencer
+advertising,4680.07,2026-10-16,advertising
+shipping,987.41,2026-10-16,shipping
+marketplace_fee,1785.61,2026-10-16,marketplace fee
+packaging,325.58,2026-10-16,packaging
+discount,498.37,2026-10-16,discount
+influencer,1102.63,2026-10-16,influencer
+advertising,4565.77,2026-10-19,advertising
+shipping,662.92,2026-10-19,shipping
+marketplace_fee,1598.69,2026-10-19,marketplace fee
+packaging,292.03,2026-10-19,packaging
+discount,591.64,2026-10-19,discount
+influencer,1877.45,2026-10-19,influencer
+advertising,4074.7,2026-10-22,advertising
+shipping,660.71,2026-10-22,shipping
+marketplace_fee,1808.45,2026-10-22,marketplace fee
+packaging,484.32,2026-10-22,packaging
+discount,444.67,2026-10-22,discount
+influencer,1111.16,2026-10-22,influencer
+advertising,4868.37,2026-10-25,advertising
+shipping,848.04,2026-10-25,shipping
+marketplace_fee,2276.92,2026-10-25,marketplace fee
+packaging,416.72,2026-10-25,packaging
+discount,628.41,2026-10-25,discount
+influencer,1085.77,2026-10-25,influencer
+advertising,2996.76,2026-10-28,advertising
+shipping,984.98,2026-10-28,shipping
+marketplace_fee,1870.45,2026-10-28,marketplace fee
+packaging,355.93,2026-10-28,packaging
+discount,513.88,2026-10-28,discount
+influencer,1652.75,2026-10-28,influencer
