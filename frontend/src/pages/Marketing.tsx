@@ -6,7 +6,7 @@ import AgentHeader from "../components/ui/AgentHeader";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function Marketing() {
-  const { seller, dashboard, refreshDashboard, loading } = useSeller();
+  const { seller, dashboard, refreshDashboard, loading, lastAnalysis } = useSeller();
   useEffect(() => { if (seller && !dashboard) refreshDashboard(seller.id); }, [seller]);
   if (!seller) return <EmptyState title="No seller profile" />;
   if (loading && !dashboard) return <Loading />;
@@ -58,6 +58,43 @@ export default function Marketing() {
               ))}
             </ul>
           ) : <EmptyState title="No weak conversion products" />}
+        </div>
+      </Card>
+      <Card>
+        <CardHeader title="AI Suggestions" subtitle="From latest analysis" accent="#8b5cf6" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.marketing?.ai_suggestions ? (
+            <div className="space-y-3">
+              {lastAnalysis.agent_results.marketing.ai_suggestions.listing_improvements?.length > 0 && (
+                <div>
+                  <div className="font-medium text-xs uppercase text-zinc-500 mb-1">Listing Improvements</div>
+                  <ul className="space-y-1">
+                    {lastAnalysis.agent_results.marketing.ai_suggestions.listing_improvements.map((li: any, i: number) => (
+                      <li key={i}>• {li.product}: {li.suggestion}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {lastAnalysis.agent_results.marketing.ai_suggestions.campaign_ideas?.length > 0 && (
+                <div>
+                  <div className="font-medium text-xs uppercase text-zinc-500 mb-1">Campaign Ideas</div>
+                  <ul className="space-y-1">
+                    {lastAnalysis.agent_results.marketing.ai_suggestions.campaign_ideas.map((c: string, i: number) => <li key={i}>• {c}</li>)}
+                  </ul>
+                </div>
+              )}
+              {lastAnalysis.agent_results.marketing.ai_suggestions.conversion_tips?.length > 0 && (
+                <div>
+                  <div className="font-medium text-xs uppercase text-zinc-500 mb-1">Conversion Tips</div>
+                  <ul className="space-y-1">
+                    {lastAnalysis.agent_results.marketing.ai_suggestions.conversion_tips.map((c: string, i: number) => <li key={i}>• {c}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ) : (
+            "Run an analysis to get AI marketing suggestions."
+          )}
         </div>
       </Card>
       <Card>

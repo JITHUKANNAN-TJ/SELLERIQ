@@ -1,5 +1,6 @@
 import asyncio
 from . import finance_agent, marketing_agent, inventory_agent, customer_agent, analyst_agent, verification
+from ..services import llm
 
 
 AGENT_MAP = {
@@ -11,9 +12,36 @@ AGENT_MAP = {
 
 
 def select_agents(question: str, seller_profile: dict):
+    # Try LLM-based routing first
+    if llm.is_available():
+        try:
+            prompt = (
+                "You are an orchestrator for an e-commerce AI workforce. Given the seller's question, "
+                "decide which specialist agents are needed. Agents available: finance, marketing, inventory, "
+                "customer. Return JSON: {\"agents\": [list of agent keys], \"reason\": string}.\n\n"
+                f"Question: {question}\nSeller profile: {seller_profile}"
+            )
+            res = llm.generate_json(prompt, "Orchestrator for e-commerce AI workforce.")
+            if res and isinstance(res.get("agents"), list):
+                sel = [a for a in res["agents"] if a in ("finance", "marketing", "inventory", "customer")]
+                if sel:
+                    selected = set(sel)
+                    # personalization
+                    bt = (seller_profile or {}).get("business_type", "").lower()
+                    if bt in ("clothing", "apparel", "fashion"):
+                        selected.update(["marketing", "inventory", "customer"])
+                    elif bt in ("electronics",):
+                        selected.update(["finance", "customer", "inventory"])
+                    elif bt in ("handmade",):
+                        selected.update(["marketing", "finance"])
+                    elif bt in ("grocery",):
+                        selected.update(["inventory", "finance", "customer"])
+                    return sorted(selected)
+        except Exception:
+            pass
+    # Fallback keyword routing
     q = (question or "").lower()
     selected = set()
-    # always consider finance + customer for profit questions
     if any(k in q for k in ["profit", "revenue", "cost", "margin", "money", "finance"]):
         selected.update(["finance", "marketing", "customer", "inventory"])
     if any(k in q for k in ["stock", "inventory", "reorder"]):
@@ -24,7 +52,6 @@ def select_agents(question: str, seller_profile: dict):
         selected.add("marketing")
     if not selected:
         selected = {"finance", "customer", "inventory", "marketing"}
-    # personalization by business type
     bt = (seller_profile or {}).get("business_type", "").lower()
     if bt in ("clothing", "apparel", "fashion"):
         selected.update(["marketing", "inventory", "customer"])
@@ -64,4 +91,5 @@ def run(question, data, seller_profile=None):
         "analyst": analyst,
         "verification": ver,
         "findings": all_findings,
+        "ai_powered": llm.is_available(),
     }

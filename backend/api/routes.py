@@ -101,7 +101,16 @@ def list_analyses(seller_id: int, db: Session = Depends(get_db)):
     rows = db.query(models.Analysis).filter(models.Analysis.seller_id == seller_id).order_by(models.Analysis.id.desc()).limit(20).all()
     return [{"id": a.id, "question": a.question, "created_at": a.created_at.isoformat() if a.created_at else None, "result": a.result} for a in rows]
 
+
+@router.get("/sellers/{seller_id}")
+def get_seller(seller_id: int, db: Session = Depends(get_db)):
     s = db.query(models.Seller).filter(models.Seller.id == seller_id).first()
     if not s:
         raise HTTPException(404, "Not found")
     return {"id": s.id, "name": s.name, "business_type": s.business_type, "goals": s.goals}
+
+
+@router.get("/ai/status")
+def ai_status():
+    from ..services import llm
+    return llm.status()

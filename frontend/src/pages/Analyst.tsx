@@ -6,7 +6,7 @@ import AgentHeader from "../components/ui/AgentHeader";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function Analyst() {
-  const { seller, dashboard, refreshDashboard, loading } = useSeller();
+  const { seller, dashboard, refreshDashboard, loading, lastAnalysis } = useSeller();
   useEffect(() => { if (seller && !dashboard) refreshDashboard(seller.id); }, [seller]);
   if (!seller) return <EmptyState title="No seller profile" />;
   if (loading && !dashboard) return <Loading />;
@@ -61,6 +61,23 @@ export default function Analyst() {
                 <Bar dataKey="count" fill="#6366f1" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
+          </div>
+        </Card>
+        <Card>
+          <CardHeader title="AI Recommendations" subtitle="From latest analysis" accent="#6366f1" />
+          <div className="p-4">
+            {lastAnalysis?.agent_results?.analyst?.ai_recommendations?.length ? (
+              <ul className="space-y-2">
+                {lastAnalysis.agent_results.analyst.ai_recommendations.map((r: string, i: number) => (
+                  <li key={i} className="flex items-start gap-2 text-sm">
+                    <span className="text-indigo-500 mt-0.5">•</span>
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState title="Run an analysis to get AI recommendations" />
+            )}
           </div>
         </Card>
         <Card>

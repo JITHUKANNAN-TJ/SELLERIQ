@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { NavLink, useNavigate, Outlet } from "react-router-dom";
+import { api } from "../services/api";
 import { useSeller } from "../context/SellerContext";
 import { Moon, Sun, Upload, LayoutDashboard } from "lucide-react";
 
@@ -19,6 +21,10 @@ const TOOLS = [
 export default function AppShell() {
   const { seller, theme, toggleTheme } = useSeller();
   const navigate = useNavigate();
+  const [aiStatus, setAiStatus] = useState<any>(null);
+  useEffect(() => {
+    api.aiStatus().then(setAiStatus).catch(() => setAiStatus({ available: false }));
+  }, []);
 
   return (
     <div className="min-h-screen flex">
@@ -54,7 +60,7 @@ export default function AppShell() {
         </div>
       </aside>
       <main className="flex-1 min-w-0">
-        <TopBar />
+        <TopBar aiStatus={aiStatus} />
         <div className="p-6 max-w-7xl mx-auto"><Outlet /></div>
       </main>
     </div>
@@ -85,10 +91,21 @@ function NavItem({ to, label, icon, color }: { to: string; label: string; icon: 
   );
 }
 
-function TopBar() {
+function TopBar({ aiStatus }: { aiStatus: any }) {
   return (
-    <div className="h-14 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur flex items-center px-6">
+    <div className="h-14 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur flex items-center px-6 justify-between">
       <div className="text-sm text-zinc-500">SELLERIQ Dashboard</div>
+      <div className="flex items-center gap-2">
+        {aiStatus?.available ? (
+          <span className="text-xs px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+            ● AI Active ({aiStatus.model})
+          </span>
+        ) : (
+          <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+            ● Rule-based (no API key)
+          </span>
+        )}
+      </div>
     </div>
   );
 }

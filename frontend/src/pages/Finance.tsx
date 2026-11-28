@@ -9,7 +9,7 @@ import { XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, BarChart, Ba
 const money = (n: any) => (typeof n === "number" ? n.toLocaleString() : n);
 
 export default function Finance() {
-  const { seller, dashboard, refreshDashboard, loading } = useSeller();
+  const { seller, dashboard, refreshDashboard, loading, lastAnalysis } = useSeller();
   useEffect(() => { if (seller && !dashboard) refreshDashboard(seller.id); }, [seller]);
   if (!seller) return <EmptyState title="No seller profile" />;
   if (loading && !dashboard) return <Loading />;
@@ -62,6 +62,17 @@ export default function Finance() {
         </Card>
       </div>
 
+      <Card>
+        <CardHeader title="AI Narrative" subtitle="From latest analysis" accent="#10b981" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.finance?.ai_narrative || "Run an analysis on 'Ask SELLERIQ' to generate an AI narrative."}
+          {lastAnalysis?.agent_results?.finance?.findings?.filter((f: string) => f.startsWith("AI suggestion:")).length > 0 && (
+            <ul className="mt-2 space-y-1">
+              {lastAnalysis.agent_results.finance.findings.filter((f: string) => f.startsWith("AI suggestion:")).map((f: string, i: number) => <li key={i}>• {f.replace("AI suggestion: ", "")}</li>)}
+            </ul>
+          )}
+        </div>
+      </Card>
       <Card>
         <CardHeader title="Product Margin Table" subtitle="Detailed profitability" accent="#10b981" />
         <div className="p-4 overflow-x-auto">

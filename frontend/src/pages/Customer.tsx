@@ -7,7 +7,7 @@ import KpiCard from "../components/ui/KpiCard";
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 
 export default function Customer() {
-  const { seller, dashboard, refreshDashboard, loading } = useSeller();
+  const { seller, dashboard, refreshDashboard, loading, lastAnalysis } = useSeller();
   useEffect(() => { if (seller && !dashboard) refreshDashboard(seller.id); }, [seller]);
   if (!seller) return <EmptyState title="No seller profile" />;
   if (loading && !dashboard) return <Loading />;
@@ -61,6 +61,17 @@ export default function Customer() {
         </Card>
       </div>
 
+      <Card>
+        <CardHeader title="AI Insights" subtitle="From latest analysis" accent="#f59e0b" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {lastAnalysis?.agent_results?.customer?.sentiment?.ai_summary || "Run an analysis to get AI customer insights."}
+          {lastAnalysis?.agent_results?.customer?.sentiment?.ai_recommendations?.length > 0 && (
+            <ul className="mt-2 space-y-1">
+              {lastAnalysis.agent_results.customer.sentiment.ai_recommendations.map((r: string, i: number) => <li key={i}>• {r}</li>)}
+            </ul>
+          )}
+        </div>
+      </Card>
       <Card>
         <CardHeader title="Complaint Summary" subtitle="Actionable customer insights" accent="#f59e0b" />
         <div className="p-4">

@@ -1,4 +1,4 @@
-from ..services import analytics
+from ..services import analytics, llm
 
 
 def run(data, seller_profile=None):
@@ -19,10 +19,23 @@ def run(data, seller_profile=None):
     if low_margin:
         findings.append(f"{len(low_margin)} product(s) have margin below 15%: " + ", ".join(p["product_name"] for p in low_margin))
 
-    # top expense category
     if breakdown:
         top_cat = max(breakdown, key=lambda k: breakdown[k])
         findings.append(f"Largest expense category: {top_cat} ({breakdown[top_cat]})")
+
+    # AI narrative
+    ai_narrative = None
+    if llm.is_available():
+        prompt = (
+            "You are a financial analyst. Given these financial findings, write a 3-4 sentence narrative "
+            "explaining the profitability situation and 2-3 actionable suggestions. Return JSON with keys: "
+            "narrative (string), suggestions (list of strings).\n\n"
+            f"Findings: {findings}\nSummary: {summary}"
+        )
+        res = llm.generate_json(prompt, "E-commerce financial analyst.")
+        if res:
+            ai_narrative = res.get("narrative")
+            findings = findings + [f"AI suggestion: {s}" for s in res.get("suggestions", [])]
 
     return {
         "agent": "Finance Agent",
@@ -31,9 +44,11 @@ def run(data, seller_profile=None):
         "expense_breakdown": breakdown,
         "low_margin_products": low_margin,
         "findings": findings,
+        "ai_narrative": ai_narrative,
         "evidence": {
             "sales_rows": len(sales),
             "expense_rows": len(expenses),
             "product_rows": len(products),
         },
+        "ai_powered": llm.is_available(),
     }

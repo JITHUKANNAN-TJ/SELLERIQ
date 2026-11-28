@@ -14,7 +14,7 @@ const SUGGESTIONS = [
 ];
 
 export default function Analyze() {
-  const { seller } = useSeller();
+  const { seller, setLastAnalysis } = useSeller();
   const [q, setQ] = useState(SUGGESTIONS[0]);
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -27,6 +27,7 @@ export default function Analyze() {
     try {
       const r = await api.analyze(seller.id, question);
       setResult(r);
+      setLastAnalysis(r);
       setHistory((h) => [{ question, at: new Date().toLocaleString() }, ...h].slice(0, 10));
     } catch (e: any) {
       setResult({ error: e.message });

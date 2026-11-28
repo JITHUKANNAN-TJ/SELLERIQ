@@ -1,4 +1,4 @@
-import re
+from ..services import llm
 
 
 def listing_quality_score(name, category):
@@ -19,7 +19,6 @@ def listing_quality_score(name, category):
     if not category:
         score -= 10
         reasons.append("No category")
-    # keyword richness
     keywords = {"new", "premium", "cotton", "wireless", "waterproof", "organic", "pack", "set"}
     if any(k in words for k in keywords):
         score += 10
@@ -41,7 +40,6 @@ def run(data, seller_profile=None):
             "issues": reasons,
         })
 
-    # weak conversion: products with views? We only have sales. Use revenue per product vs average.
     weak = []
     if not sales.empty:
         agg = sales.groupby("product_name")["quantity"].sum()
@@ -50,8 +48,21 @@ def run(data, seller_profile=None):
             if q < avg_q * 0.5:
                 weak.append({"product_name": pname, "quantity_sold": int(q)})
 
-    # keyword suggestions
+    # AI-powered suggestions
     keywords = ["buy online", "best price", "free shipping", "premium quality", "durable", "trending"]
+    ai_suggestions = None
+    if llm.is_available() and not products.empty:
+        sample = products.head(20).to_dict(orient="records")
+        prompt = (
+            "You are an e-commerce marketing expert. Given these products, return JSON with keys: "
+            "seo_keywords (list of 8-12 keywords), listing_improvements (list of {product, suggestion}), "
+            "campaign_ideas (list of strings), conversion_tips (list of strings).\n\n"
+            f"Products: {sample}"
+        )
+        res = llm.generate_json(prompt, "E-commerce marketing and SEO specialist.")
+        if res:
+            keywords = res.get("seo_keywords", keywords)
+            ai_suggestions = res
 
     findings.append(f"Analyzed {len(products)} product listings.")
     low_score = [l for l in listing_scores if l["score"] < 60]
@@ -59,12 +70,16 @@ def run(data, seller_profile=None):
         findings.append(f"{len(low_score)} listing(s) have quality score below 60.")
     if weak:
         findings.append(f"{len(weak)} product(s) show weak sales volume.")
+    if ai_suggestions:
+        findings.append("AI generated SEO keywords and listing improvement suggestions.")
 
     return {
         "agent": "Marketing Agent",
         "listing_scores": listing_scores,
         "weak_conversion_products": weak,
         "suggested_keywords": keywords,
+        "ai_suggestions": ai_suggestions,
         "findings": findings,
         "evidence": {"product_rows": len(products), "sales_rows": len(sales)},
+        "ai_powered": llm.is_available(),
     }

@@ -16,6 +16,8 @@ interface Ctx {
   loading: boolean;
   theme: "light" | "dark";
   toggleTheme: () => void;
+  lastAnalysis: any;
+  setLastAnalysis: (a: any) => void;
 }
 
 const SellerContext = createContext<Ctx | null>(null);
@@ -24,6 +26,7 @@ export function SellerProvider({ children }: { children: React.ReactNode }) {
   const [seller, setSeller] = useState<Seller | null>(null);
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const [lastAnalysis, setLastAnalysis] = useState<any>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     if (typeof window !== "undefined") {
       return (localStorage.getItem("theme") as "light" | "dark") || "light";
@@ -58,7 +61,7 @@ export function SellerProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <SellerContext.Provider value={{ seller, setSeller, dashboard, refreshDashboard, loading, theme, toggleTheme }}>
+    <SellerContext.Provider value={{ seller, setSeller, dashboard, refreshDashboard, loading, theme, toggleTheme, lastAnalysis, setLastAnalysis }}>
       {children}
     </SellerContext.Provider>
   );
