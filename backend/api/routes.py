@@ -20,6 +20,7 @@ def onboard(payload: SellerOnboard, db: Session = Depends(get_db)):
         challenges=payload.challenges,
         report_frequency=payload.report_frequency,
         automation_level=payload.automation_level,
+        user_id=payload.user_id,
     )
     db.add(seller)
     db.commit()
@@ -100,6 +101,14 @@ def approvals(payload: ApprovalRequest, db: Session = Depends(get_db)):
 def list_analyses(seller_id: int, db: Session = Depends(get_db)):
     rows = db.query(models.Analysis).filter(models.Analysis.seller_id == seller_id).order_by(models.Analysis.id.desc()).limit(20).all()
     return [{"id": a.id, "question": a.question, "created_at": a.created_at.isoformat() if a.created_at else None, "result": a.result} for a in rows]
+
+
+@router.get("/sellers/by-user/{user_id}")
+def sellers_by_user(user_id: int, db: Session = Depends(get_db)):
+    s = db.query(models.Seller).filter(models.Seller.user_id == user_id).first()
+    if not s:
+        return {"seller_id": None}
+    return {"seller_id": s.id, "name": s.name, "business_type": s.business_type}
 
 
 @router.get("/sellers/{seller_id}")

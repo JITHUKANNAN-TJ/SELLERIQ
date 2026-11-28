@@ -1,12 +1,25 @@
 const BASE = "http://localhost:8000/api";
 
+function getToken() {
+  return localStorage.getItem("token") || "";
+}
+
 async function request(path: string, opts?: RequestInit) {
-  const res = await fetch(BASE + path, opts);
+  const headers: any = { ...(opts?.headers || {}) };
+  const t = getToken();
+  if (t) headers["Authorization"] = `Bearer ${t}`;
+  const res = await fetch(BASE + path, { ...opts, headers });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
 
 export const api = {
+  register: (data: any) =>
+    request("/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }),
+  login: (data: any) =>
+    request("/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }),
+  me: () => request("/auth/me"),
+  sellerByUser: (userId: number) => request(`/sellers/by-user/${userId}`),
   onboard: (data: any) =>
     request("/onboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }),
   upload: (sellerId: number, fileType: string, file: File) => {

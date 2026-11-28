@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate, Outlet } from "react-router-dom";
 import { api } from "../services/api";
 import { useSeller } from "../context/SellerContext";
+import { useAuth } from "../context/AuthContext";
 import { Moon, Sun, Upload, LayoutDashboard, DollarSign, Megaphone, Package, MessageSquare, Brain, ShieldCheck, Building2, History as HistoryIcon, Settings as SettingsIcon, Sparkles } from "lucide-react";
 
 const AGENTS = [
@@ -23,6 +24,7 @@ const TOOLS = [
 
 export default function AppShell() {
   const { seller, theme, toggleTheme } = useSeller();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [aiStatus, setAiStatus] = useState<any>(null);
   useEffect(() => {
@@ -48,15 +50,23 @@ export default function AppShell() {
             <NavItem key={t.to} to={t.to} label={t.label} icon={<t.icon size={16} />} color="zinc" />
           ))}
         </nav>
-        <div className="p-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div className="p-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
           <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
             {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
           </button>
-          {seller ? (
-            <div className="text-xs text-right">
-              <div className="font-medium truncate max-w-[140px]">{seller.name}</div>
-              <div className="text-zinc-500 capitalize">{seller.business_type}</div>
+          {user ? (
+            <div className="flex items-center justify-between">
+              <div className="text-xs">
+                <div className="font-medium truncate max-w-[120px]">{user.name}</div>
+                <div className="text-zinc-500 truncate max-w-[120px]">{user.email}</div>
+              </div>
+              <button onClick={() => { logout(); navigate("/login"); }} className="text-xs text-red-500 font-medium">Logout</button>
             </div>
+          ) : (
+            <button onClick={() => navigate("/login")} className="text-xs text-finance font-medium">Sign in</button>
+          )}
+          {seller ? (
+            <div className="text-xs text-zinc-500">{seller.name} · {seller.business_type}</div>
           ) : (
             <button onClick={() => navigate("/onboard")} className="text-xs text-finance font-medium">Onboard →</button>
           )}

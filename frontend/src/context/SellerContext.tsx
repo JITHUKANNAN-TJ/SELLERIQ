@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { api } from "../services/api";
+import { useAuth } from "./AuthContext";
 
 export interface Seller {
   id: number;
@@ -23,6 +24,7 @@ interface Ctx {
 const SellerContext = createContext<Ctx | null>(null);
 
 export function SellerProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
   const [seller, setSeller] = useState<Seller | null>(null);
   const [dashboard, setDashboard] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -33,6 +35,22 @@ export function SellerProvider({ children }: { children: React.ReactNode }) {
     }
     return "light";
   });
+
+  // Load seller when user changes
+  useEffect(() => {
+    if (!user) { setSeller(null); setDashboard(null); return; }
+    api.sellerByUser(user.id).then((r) => {
+      if (r.seller_id) {
+        setSeller({ id: r.seller_id, name: r.name, business_type: r.business_type });
+      } else {
+        setSeller(null);
+      }
+    }).catch(() => setSeller(null));
+  }, [user]);
+
+  useEffect(() => {
+    if (seller) refreshDashboard(seller.id);
+  }, [seller]);
 
   const toggleTheme = useCallback(() => {
     setTheme((t) => {

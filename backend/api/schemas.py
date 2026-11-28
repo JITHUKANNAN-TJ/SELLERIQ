@@ -10,6 +10,7 @@ class SellerOnboard(BaseModel):
     challenges: str = ""
     report_frequency: str = "weekly"
     automation_level: str = "recommendations"
+    user_id: Optional[int] = None
 
 
 class AnalyzeRequest(BaseModel):

@@ -1,6 +1,7 @@
 import { Building2 } from "lucide-react";
 import { useState } from "react";
 import { useSeller } from "../context/SellerContext";
+import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
@@ -8,6 +9,7 @@ import { api } from "../services/api";
 
 export default function Onboard() {
   const { setSeller, refreshDashboard } = useSeller();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", business_type: "clothing", sales_channels: "", goals: "", challenges: "" });
   const [err, setErr] = useState("");
@@ -17,7 +19,7 @@ export default function Onboard() {
     if (!form.name.trim()) { setErr("Business name is required"); return; }
     setBusy(true);
     try {
-      const r = await api.onboard(form);
+      const r = await api.onboard({ ...form, user_id: user?.id });
       setSeller({ id: r.seller_id, name: r.name, business_type: form.business_type, goals: form.goals });
       await refreshDashboard(r.seller_id);
       navigate("/upload");
