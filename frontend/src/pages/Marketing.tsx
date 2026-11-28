@@ -114,6 +114,25 @@ export default function Marketing() {
         </div>
       </Card>
       <Card>
+        <CardHeader title="Marketing Styles & Channels" subtitle="AI recommended ways to market" accent="#8b5cf6" />
+        <div className="p-4 text-sm text-zinc-600 dark:text-zinc-400">
+          {(lastAnalysis?.agent_results?.marketing?.marketing_styles || []).length > 0 ? (
+            <ul className="space-y-2">
+              {lastAnalysis.agent_results.marketing.marketing_styles.map((m: any, i: number) => (
+                <li key={i} className="border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  <div className="font-medium text-xs">{m.style}</div>
+                  {m.platform && <div className="text-xs text-zinc-500">{m.platform}</div>}
+                  {m.action && <div className="text-xs">{m.action}</div>}
+                  {m.expected_impact && <div className="text-xs text-violet-600">Expected impact: {m.expected_impact}</div>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            "Run an analysis to get AI marketing styles and channels."
+          )}
+        </div>
+      </Card>
+      <Card>
         <CardHeader title="Recommendations" subtitle="Run analysis for AI marketing insights" accent="#8b5cf6" />
         <div className="p-4 text-sm text-zinc-500">Use the "Ask SELLERIQ" page to get marketing-specific findings and recommendations.</div>
       </Card>

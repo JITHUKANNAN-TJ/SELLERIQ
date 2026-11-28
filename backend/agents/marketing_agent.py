@@ -55,25 +55,38 @@ def run(data, seller_profile=None):
     try:
         q1 = f"SEO keywords {bt}"
         q2 = f"{bt} listing optimization"
-        web_results = web_search.search_many([q1, q2], max_results=5)
+        q3 = f"{bt} marketing via reels short video"
+        q4 = f"{bt} social media influencer marketing strategy"
+        web_results = web_search.search_many([q1, q2, q3, q4], max_results=5)
         web_context = web_search.format_results(web_results)
     except Exception:
         web_context = ""
 
     keywords = ["buy online", "best price", "free shipping", "premium quality", "durable", "trending"]
     ai_suggestions = None
+    marketing_styles = []
     if llm.is_available() and not products.empty:
         sample = products.head(20).to_dict(orient="records")
         prompt = (
             "You are an e-commerce marketing expert. Given these products AND real-time web research, "
             "return JSON with keys: seo_keywords (list of 8-12 keywords), listing_improvements (list of {product, suggestion}), "
-            "campaign_ideas (list of strings), conversion_tips (list of strings), web_trends (list of strings).\n\n"
+            "campaign_ideas (list of strings), conversion_tips (list of strings), web_trends (list of strings), "
+            "marketing_styles (list of {style, platform, action, expected_impact}).\n\n"
             f"Products: {sample}\nWeb research:\n{web_context}"
         )
         res = web_search.grounded_json(prompt, "E-commerce marketing and SEO specialist.", web_context=web_context)
         if res:
             keywords = res.get("seo_keywords", keywords)
             ai_suggestions = res
+            marketing_styles = res.get("marketing_styles") or []
+
+    if not marketing_styles:
+        marketing_styles = [
+            {"style": "Short-form video (Reels / Shorts / TikTok)", "platform": "Instagram / TikTok / YouTube Shorts", "action": "Create short demo videos per product using trending audio", "expected_impact": "high reach"},
+            {"style": "Influencer / creator collaboration", "platform": "Instagram / YouTube / blogs", "action": "Partner with niche micro-influencers for authentic reviews", "expected_impact": "medium"},
+            {"style": "Email / SMS marketing", "platform": "Owned channels", "action": "Launch post-purchase follow-up sequences", "expected_impact": "medium"},
+            {"style": "Paid social ads (Meta / Google)", "platform": "Facebook / Instagram / Google", "action": "Retarget cart abandoners with product creatives", "expected_impact": "medium"},
+        ]
 
     findings.append(f"Analyzed {len(products)} product listings.")
     low_score = [l for l in listing_scores if l["score"] < 60]
@@ -83,6 +96,8 @@ def run(data, seller_profile=None):
         findings.append(f"{len(weak)} product(s) show weak sales volume.")
     if ai_suggestions:
         findings.append("AI generated SEO keywords and listing improvement suggestions using live web research.")
+    if marketing_styles:
+        findings.append(f"AI recommended marketing styles/channels: {', '.join(str(m.get('style', '')) for m in marketing_styles if m.get('style'))}.")
 
     sources = [r.get("url") for r in web_results if r.get("url")]
 
@@ -92,6 +107,7 @@ def run(data, seller_profile=None):
         "weak_conversion_products": weak,
         "suggested_keywords": keywords,
         "ai_suggestions": ai_suggestions,
+        "marketing_styles": marketing_styles,
         "findings": findings,
         "web_findings": web_results,
         "sources": sources,
