@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
 
 _client = None
 _available = False
@@ -26,7 +26,11 @@ def is_available() -> bool:
     return _available and _client is not None
 
 
+_last_error = ""
+
+
 def generate(prompt: str, system: str = "", json_mode: bool = False) -> str:
+    global _last_error
     if not is_available():
         return ""
     try:
@@ -43,6 +47,7 @@ def generate(prompt: str, system: str = "", json_mode: bool = False) -> str:
             text = resp.candidates[0].content.parts[0].text
         return text.strip()
     except Exception as e:
+        _last_error = f"{type(e).__name__}: {e}"
         return ""
 
 
@@ -72,4 +77,5 @@ def status() -> dict:
         "model": GEMINI_MODEL if is_available() else None,
         "provider": "gemini" if is_available() else "none",
         "fallback": "rule-based" if not is_available() else None,
+        "last_error": _last_error,
     }
