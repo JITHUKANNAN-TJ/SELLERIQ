@@ -1,0 +1,69 @@
+import { useEffect } from "react";
+import { useSeller } from "../context/SellerContext";
+import { EmptyState, Loading } from "../components/ui/Loading";
+import { Card, CardHeader } from "../components/ui/Card";
+import AgentHeader from "../components/ui/AgentHeader";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+
+export default function Marketing() {
+  const { seller, dashboard, refreshDashboard, loading } = useSeller();
+  useEffect(() => { if (seller && !dashboard) refreshDashboard(seller.id); }, [seller]);
+  if (!seller) return <EmptyState title="No seller profile" />;
+  if (loading && !dashboard) return <Loading />;
+  // Marketing data comes from analyze; show listing scores if present in a stored analysis later.
+  // For now derive simple listing score heuristic from product names.
+  const products = dashboard?.product_profitability || [];
+  const listingData = products.map((p: any) => ({
+    name: p.product_name,
+    score: Math.min(100, 40 + (p.revenue > 1000 ? 20 : 0) + (p.margin_pct > 20 ? 20 : 0) + (p.quantity_sold > 5 ? 20 : 0)),
+  }));
+
+  return (
+    <div className="space-y-6">
+      <AgentHeader icon="📣" title="Marketing Agent" subtitle="Campaigns, listings & conversions" accent="#8b5cf6" soft="#ede9fe" />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader title="Listing Quality Scores" subtitle="Heuristic score per product" accent="#8b5cf6" />
+          <div className="p-4 h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={listingData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" />
+                <YAxis domain={[0, 100]} />
+                <Tooltip />
+                <Bar dataKey="score" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+        <Card>
+          <CardHeader title="Suggested Keywords" subtitle="Improve discoverability" accent="#8b5cf6" />
+          <div className="p-4 flex flex-wrap gap-2">
+            {["buy online", "best price", "free shipping", "premium quality", "durable", "trending", "new arrival", "limited offer"].map((k) => (
+              <span key={k} className="px-3 py-1 rounded-full text-xs bg-marketing-soft text-marketing font-medium">{k}</span>
+            ))}
+          </div>
+        </Card>
+      </div>
+      <Card>
+        <CardHeader title="Weak Conversion Products" subtitle="Products needing listing improvements" accent="#8b5cf6" />
+        <div className="p-4">
+          {products.filter((p: any) => p.quantity_sold < 5).length ? (
+            <ul className="space-y-2">
+              {products.filter((p: any) => p.quantity_sold < 5).map((p: any, i: number) => (
+                <li key={i} className="flex justify-between text-sm border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                  <span>{p.product_name}</span>
+                  <span className="text-amber-500 font-medium">Qty sold: {p.quantity_sold}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <EmptyState title="No weak conversion products" />}
+        </div>
+      </Card>
+      <Card>
+        <CardHeader title="Recommendations" subtitle="Run analysis for AI marketing insights" accent="#8b5cf6" />
+        <div className="p-4 text-sm text-zinc-500">Use the "Ask SELLERIQ" page to get marketing-specific findings and recommendations.</div>
+      </Card>
+    </div>
+  );
+}

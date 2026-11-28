@@ -1,0 +1,94 @@
+import { NavLink, useNavigate, Outlet } from "react-router-dom";
+import { useSeller } from "../context/SellerContext";
+import { Moon, Sun, Upload, LayoutDashboard } from "lucide-react";
+
+const AGENTS = [
+  { to: "/finance", label: "Finance Agent", color: "finance", icon: "💰" },
+  { to: "/marketing", label: "Marketing Agent", color: "marketing", icon: "📣" },
+  { to: "/inventory", label: "Inventory Agent", color: "inventory", icon: "📦" },
+  { to: "/customer", label: "Customer Agent", color: "customer", icon: "💬" },
+  { to: "/analyst", label: "Business Analyst", color: "analyst", icon: "🧠" },
+  { to: "/verification", label: "Verification Layer", color: "verify", icon: "✅" },
+];
+
+const TOOLS = [
+  { to: "/upload", label: "Upload Data", icon: Upload },
+  { to: "/analyze", label: "Ask SELLERIQ", icon: LayoutDashboard },
+];
+
+export default function AppShell() {
+  const { seller, theme, toggleTheme } = useSeller();
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen flex">
+      <aside className="w-64 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col">
+        <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="text-xl font-bold tracking-tight">SELLERIQ</div>
+          <div className="text-xs text-zinc-500">Your AI Workforce</div>
+        </div>
+        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+          <div className="text-[10px] uppercase tracking-wider text-zinc-400 px-2 pt-2 pb-1">Overview</div>
+          <NavItem to="/" label="Dashboard" icon="🎯" color="zinc" />
+          <div className="text-[10px] uppercase tracking-wider text-zinc-400 px-2 pt-3 pb-1">Agents</div>
+          {AGENTS.map((a) => (
+            <NavItem key={a.to} to={a.to} label={a.label} icon={a.icon} color={a.color} />
+          ))}
+          <div className="text-[10px] uppercase tracking-wider text-zinc-400 px-2 pt-3 pb-1">Tools</div>
+          {TOOLS.map((t) => (
+            <NavItem key={t.to} to={t.to} label={t.label} icon={<t.icon size={16} />} color="zinc" />
+          ))}
+        </nav>
+        <div className="p-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+          <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
+          {seller ? (
+            <div className="text-xs text-right">
+              <div className="font-medium truncate max-w-[140px]">{seller.name}</div>
+              <div className="text-zinc-500 capitalize">{seller.business_type}</div>
+            </div>
+          ) : (
+            <button onClick={() => navigate("/onboard")} className="text-xs text-finance font-medium">Onboard →</button>
+          )}
+        </div>
+      </aside>
+      <main className="flex-1 min-w-0">
+        <TopBar />
+        <div className="p-6 max-w-7xl mx-auto"><Outlet /></div>
+      </main>
+    </div>
+  );
+}
+
+const COLOR_CLASSES: Record<string, { active: string; inactive: string }> = {
+  zinc: { active: "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+  finance: { active: "bg-finance-soft dark:bg-finance/20 text-finance font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+  marketing: { active: "bg-marketing-soft dark:bg-marketing/20 text-marketing font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+  inventory: { active: "bg-inventory-soft dark:bg-inventory/20 text-inventory font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+  customer: { active: "bg-customer-soft dark:bg-customer/20 text-customer font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+  analyst: { active: "bg-analyst-soft dark:bg-analyst/20 text-analyst font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+  verify: { active: "bg-verify-soft dark:bg-verify/20 text-verify font-medium", inactive: "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800" },
+};
+
+function NavItem({ to, label, icon, color }: { to: string; label: string; icon: any; color: string }) {
+  const c = COLOR_CLASSES[color] || COLOR_CLASSES.zinc;
+  return (
+    <NavLink
+      to={to}
+      end={to === "/"}
+      className={({ isActive }) => `flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition ${isActive ? c.active : c.inactive}`}
+    >
+      <span className="w-5 text-center">{icon}</span>
+      <span className="truncate">{label}</span>
+    </NavLink>
+  );
+}
+
+function TopBar() {
+  return (
+    <div className="h-14 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur flex items-center px-6">
+      <div className="text-sm text-zinc-500">SELLERIQ Dashboard</div>
+    </div>
+  );
+}

@@ -96,8 +96,11 @@ def approvals(payload: ApprovalRequest, db: Session = Depends(get_db)):
     return {"id": rec.id, "status": rec.status}
 
 
-@router.get("/sellers/{seller_id}")
-def get_seller(seller_id: int, db: Session = Depends(get_db)):
+@router.get("/analyses/{seller_id}")
+def list_analyses(seller_id: int, db: Session = Depends(get_db)):
+    rows = db.query(models.Analysis).filter(models.Analysis.seller_id == seller_id).order_by(models.Analysis.id.desc()).limit(20).all()
+    return [{"id": a.id, "question": a.question, "created_at": a.created_at.isoformat() if a.created_at else None, "result": a.result} for a in rows]
+
     s = db.query(models.Seller).filter(models.Seller.id == seller_id).first()
     if not s:
         raise HTTPException(404, "Not found")
