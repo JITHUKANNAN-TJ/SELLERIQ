@@ -65,7 +65,9 @@ def select_agents(question: str, seller_profile: dict):
 
 
 def run(question, data, seller_profile=None):
-    selected = select_agents(question, seller_profile or {})
+    # Comprehensive coverage: Ask SELLERIQ answers any seller question by running the
+    # full specialist suite before the analyst synthesizes the final answer.
+    selected = ["finance", "marketing", "inventory", "customer"]
     agent_results = {}
     # run selected agents (parallel-ish; sync but ordered)
     for key in selected:
