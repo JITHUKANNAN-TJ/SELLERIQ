@@ -1,4 +1,5 @@
-const BASE = "http://localhost:8000/api";
+const BASE = import.meta.env.VITE_API_BASE || 
+  (typeof window !== 'undefined' ? window.location.origin + '/api' : 'http://localhost:8000/api');
 
 function getToken() {
   return localStorage.getItem("token") || "";
