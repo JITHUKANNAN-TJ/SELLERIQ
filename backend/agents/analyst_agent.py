@@ -37,7 +37,7 @@ def run(data, agent_results, seller_profile=None):
 
     ai_insight = None
     ai_recs = []
-    if llm.is_available():
+    if llm.is_available("analyst"):
         prompt = (
             "You are a business analyst for an e-commerce seller. Given these agent findings AND real-time web research, "
             "write a concise (3-5 sentence) executive insight and 3 prioritized recommendations. "
@@ -49,7 +49,7 @@ def run(data, agent_results, seller_profile=None):
             f"Customer: {customer.get('findings', [])}\n"
             f"Summary: {summary}\nWeb research:\n{web_context}"
         )
-        res = web_search.grounded_json(prompt, "Cross-functional e-commerce business analyst.", web_context=web_context)
+        res = web_search.grounded_json(prompt, "Cross-functional e-commerce business analyst.", web_context=web_context, agent="analyst")
         if res:
             ai_insight = res.get("insight")
             ai_recs = res.get("recommendations", [])
@@ -69,10 +69,10 @@ def run(data, agent_results, seller_profile=None):
         "insight": insight,
         "combined_findings": findings,
         "ai_recommendations": ai_recs,
-        "market_trends": (res.get("market_trends", []) if (llm.is_available() and 'res' in locals() and res) else []),
-        "opportunities": (res.get("opportunities", []) if (llm.is_available() and 'res' in locals() and res) else []),
+        "market_trends": (res.get("market_trends", []) if (llm.is_available("analyst") and 'res' in locals() and res) else []),
+        "opportunities": (res.get("opportunities", []) if (llm.is_available("analyst") and 'res' in locals() and res) else []),
         "web_findings": web_results,
         "sources": sources,
         "evidence": {"agents_considered": list(agent_results.keys()), "web_results": len(web_results)},
-        "ai_powered": llm.is_available(),
+        "ai_powered": llm.is_available("analyst"),
     }

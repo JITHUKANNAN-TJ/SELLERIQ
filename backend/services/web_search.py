@@ -248,16 +248,16 @@ def format_results(results: list) -> str:
     return "\n".join(lines)
 
 
-def grounded_generate(prompt: str, system: str = "", json_mode: bool = False, web_context: str = "") -> str:
-    """Generate with optional web context injected. Uses Gemini; falls back to rule-based on quota."""
+def grounded_generate(prompt: str, system: str = "", json_mode: bool = False, web_context: str = "", agent: str = None) -> str:
+    """Generate with optional web context injected. Uses Gemini (per-agent model); falls back to rule-based on quota."""
     full_prompt = prompt
     if web_context:
         full_prompt = f"{prompt}\n\n--- REAL-TIME WEB RESEARCH (use these facts, cite sources) ---\n{web_context}\n--- END WEB RESEARCH ---"
-    return llm.generate(full_prompt, system, json_mode)
+    return llm.generate(full_prompt, system, json_mode, agent=agent)
 
 
-def grounded_json(prompt: str, system: str = "", web_context: str = "") -> dict:
-    text = grounded_generate(prompt, system, json_mode=True, web_context=web_context)
+def grounded_json(prompt: str, system: str = "", web_context: str = None, agent: str = None) -> dict:
+    text = grounded_generate(prompt, system=system, json_mode=True, web_context=web_context, agent=agent)
     if not text:
         return {}
     text = re.sub(r"^```(?:json)?\s*", "", text)

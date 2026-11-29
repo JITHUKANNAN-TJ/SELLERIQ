@@ -45,7 +45,7 @@ def run(data, seller_profile=None, cross_context: dict = None):
         web_context = ""
 
     ai_insights = None
-    if llm.is_available():
+    if llm.is_available("inventory"):
         cross_ctx = ""
         if low_margin:
             cross_ctx = f"Cross-agent context - products with low profit margin (from finance): {low_margin}\n"
@@ -56,7 +56,7 @@ def run(data, seller_profile=None, cross_context: dict = None):
             f"Low stock: {status['low_stock']}\nSlow moving: {status['slow_moving']}\nCross-agent context:\n{cross_ctx}"
             f"Web research:\n{web_context}"
         )
-        res = web_search.grounded_json(prompt, "E-commerce inventory and operations analyst.", web_context=web_context)
+        res = web_search.grounded_json(prompt, "E-commerce inventory and operations analyst.", web_context=web_context, agent="inventory")
         if res:
             ai_insights = res
             for r in res.get("web_insights", []) or []:
@@ -75,5 +75,5 @@ def run(data, seller_profile=None, cross_context: dict = None):
         "web_findings": web_results,
         "sources": sources,
         "evidence": {"inventory_rows": len(inventory), "sales_rows": len(sales), "web_results": len(web_results)},
-        "ai_powered": llm.is_available(),
+        "ai_powered": llm.is_available("inventory"),
     }

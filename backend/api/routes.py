@@ -197,9 +197,9 @@ def get_seller(seller_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/ai/status")
-def ai_status():
+def ai_status(agent: str = None):
     from ..services import llm
-    return llm.status()
+    return llm.status(agent)
 
 
 @router.get("/ai/web-research")

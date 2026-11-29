@@ -19,7 +19,7 @@ def run(data, seller_profile=None):
 
     ai_summary = None
     ai_complaints = None
-    if llm.is_available() and not reviews.empty:
+    if llm.is_available("customer") and not reviews.empty:
         sample = reviews.head(40).to_dict(orient="records")
         prompt = (
             "Analyze these e-commerce customer reviews AND real-time web research. Return JSON with keys: "
@@ -29,7 +29,7 @@ def run(data, seller_profile=None):
             "external_insights (list of strings comparing to market).\n\n"
             f"Reviews: {sample}\nWeb research:\n{web_context}"
         )
-        res = web_search.grounded_json(prompt, "You are a customer intelligence analyst for e-commerce sellers.", web_context=web_context)
+        res = web_search.grounded_json(prompt, "You are a customer intelligence analyst for e-commerce sellers.", web_context=web_context, agent="customer")
         if res:
             ai_summary = res.get("summary")
             ai_complaints = res.get("top_complaints")
@@ -63,5 +63,5 @@ def run(data, seller_profile=None):
         "web_findings": web_results,
         "sources": sources,
         "evidence": {"review_rows": len(reviews), "web_results": len(web_results)},
-        "ai_powered": llm.is_available(),
+        "ai_powered": llm.is_available("customer"),
     }

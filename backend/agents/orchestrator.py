@@ -21,7 +21,7 @@ def select_agents(question: str, seller_profile: dict):
                 "customer. Return JSON: {\"agents\": [list of agent keys], \"reason\": string}.\n\n"
                 f"Question: {question}\nSeller profile: {seller_profile}"
             )
-            res = llm.generate_json(prompt, "Orchestrator for e-commerce AI workforce.")
+            res = llm.generate_json(prompt, "Orchestrator for e-commerce AI workforce.", agent="orchestrator")
             if res and isinstance(res.get("agents"), list):
                 sel = [a for a in res["agents"] if a in ("finance", "marketing", "inventory", "customer")]
                 if sel:
@@ -114,5 +114,5 @@ def run(question, data, seller_profile=None):
         "verification": ver,
         "findings": all_findings,
         "sources": list(set(all_sources)),
-        "ai_powered": llm.is_available(),
+        "ai_powered": llm.is_available("analyst"),
     }

@@ -65,7 +65,7 @@ def run(data, seller_profile=None):
     keywords = ["buy online", "best price", "free shipping", "premium quality", "durable", "trending"]
     ai_suggestions = None
     marketing_styles = []
-    if llm.is_available() and not products.empty:
+    if llm.is_available("marketing") and not products.empty:
         sample = products.head(20).to_dict(orient="records")
         prompt = (
             "You are an e-commerce marketing expert. Given these products AND real-time web research, "
@@ -74,7 +74,7 @@ def run(data, seller_profile=None):
             "marketing_styles (list of {style, platform, action, expected_impact}).\n\n"
             f"Products: {sample}\nWeb research:\n{web_context}"
         )
-        res = web_search.grounded_json(prompt, "E-commerce marketing and SEO specialist.", web_context=web_context)
+        res = web_search.grounded_json(prompt, "E-commerce marketing and SEO specialist.", web_context=web_context, agent="marketing")
         if res:
             keywords = res.get("seo_keywords", keywords)
             ai_suggestions = res
@@ -112,5 +112,5 @@ def run(data, seller_profile=None):
         "web_findings": web_results,
         "sources": sources,
         "evidence": {"product_rows": len(products), "sales_rows": len(sales), "web_results": len(web_results)},
-        "ai_powered": llm.is_available(),
+        "ai_powered": llm.is_available("marketing"),
     }

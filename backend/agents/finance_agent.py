@@ -36,7 +36,7 @@ def run(data, seller_profile=None):
         web_context = ""
 
     ai_narrative = None
-    if llm.is_available():
+    if llm.is_available("finance"):
         prompt = (
             "You are a financial analyst. Given these financial findings AND real-time web research, "
             "write a 3-4 sentence narrative explaining the profitability situation and 2-3 actionable suggestions. "
@@ -44,7 +44,7 @@ def run(data, seller_profile=None):
             "narrative (string), suggestions (list of strings), web_insights (list of strings).\n\n"
             f"Findings: {findings}\nSummary: {summary}\nWeb research:\n{web_context}"
         )
-        res = web_search.grounded_json(prompt, "E-commerce financial analyst.", web_context=web_context)
+        res = web_search.grounded_json(prompt, "E-commerce financial analyst.", web_context=web_context, agent="finance")
         if res:
             ai_narrative = res.get("narrative")
             findings = findings + [f"AI suggestion: {s}" for s in res.get("suggestions", [])]
@@ -69,5 +69,5 @@ def run(data, seller_profile=None):
             "product_rows": len(products),
             "web_results": len(web_results),
         },
-        "ai_powered": llm.is_available(),
+        "ai_powered": llm.is_available("finance"),
     }
