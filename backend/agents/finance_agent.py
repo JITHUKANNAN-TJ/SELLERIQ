@@ -38,8 +38,9 @@ def run(data, seller_profile=None):
     ai_narrative = None
     if llm.is_available("finance"):
         prompt = (
-            "You are a financial analyst. Given these financial findings AND real-time web research, "
-            "write a 3-4 sentence narrative explaining the profitability situation and 2-3 actionable suggestions. "
+            "You are a senior financial analyst and e-commerce CFO with deep expertise in unit economics, margin analysis and retail finance. "
+            "Given these financial findings AND real-time web research, write a deep expert-level narrative explaining the profitability situation, "
+            "margin drivers, unit economics and cash flow implications, and 2-4 actionable expert suggestions. "
             "Reference web research where relevant. Return JSON with keys: "
             "narrative (string), suggestions (list of strings), web_insights (list of strings).\n\n"
             f"Findings: {findings}\nSummary: {summary}\nWeb research:\n{web_context}"

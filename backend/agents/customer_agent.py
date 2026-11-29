@@ -22,11 +22,13 @@ def run(data, seller_profile=None):
     if llm.is_available("customer") and not reviews.empty:
         sample = reviews.head(40).to_dict(orient="records")
         prompt = (
-            "Analyze these e-commerce customer reviews AND real-time web research. Return JSON with keys: "
-            "overall_sentiment (positive/negative/mixed), summary (2-3 sentences), "
-            "top_complaints (list of {topic, count, example}), "
-            "positive_highlights (list of strings), recommendations (list of strings), "
-            "external_insights (list of strings comparing to market).\n\n"
+            "You are a senior customer intelligence and behavioral-economics expert for e-commerce sellers, "
+            "with deep expertise in review analytics, sentiment, complaint patterns and customer psychology. "
+            "Given these reviews AND real-time web research, provide a deep expert-level customer intelligence report: "
+            "overall sentiment, root causes, actionable remedies and market comparison insights. "
+            "Return JSON with keys: overall_sentiment (positive/negative/mixed), summary (2-3 sentences), "
+            "top_complaints (list of {topic, count, example}), positive_highlights (list of strings), "
+            "recommendations (list of strings), external_insights (list of strings comparing to market).\n\n"
             f"Reviews: {sample}\nWeb research:\n{web_context}"
         )
         res = web_search.grounded_json(prompt, "You are a customer intelligence analyst for e-commerce sellers.", web_context=web_context, agent="customer")

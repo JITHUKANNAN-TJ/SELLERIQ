@@ -68,8 +68,11 @@ def run(data, seller_profile=None):
     if llm.is_available("marketing") and not products.empty:
         sample = products.head(20).to_dict(orient="records")
         prompt = (
-            "You are an e-commerce marketing expert. Given these products AND real-time web research, "
-            "return JSON with keys: seo_keywords (list of 8-12 keywords), listing_improvements (list of {product, suggestion}), "
+            "You are a senior e-commerce marketing strategist and growth expert with deep expertise in SEO, paid social, "
+            "short-form video (Reels/TikTok/Shorts), influencer marketing and conversion optimization. "
+            "Given these products AND real-time web research, write deep expert-level marketing guidance: "
+            "seo keyword clusters, listing positioning, campaign architectures, channel mix and conversion strategies. "
+            "Return JSON with keys: seo_keywords (list of 8-12 keywords), listing_improvements (list of {product, suggestion}), "
             "campaign_ideas (list of strings), conversion_tips (list of strings), web_trends (list of strings), "
             "marketing_styles (list of {style, platform, action, expected_impact}).\n\n"
             f"Products: {sample}\nWeb research:\n{web_context}"

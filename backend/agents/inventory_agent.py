@@ -50,8 +50,11 @@ def run(data, seller_profile=None, cross_context: dict = None):
         if low_margin:
             cross_ctx = f"Cross-agent context - products with low profit margin (from finance): {low_margin}\n"
         prompt = (
-            "You are an inventory/operations analyst. Given the inventory status, real-time web research AND cross-agent context, "
-            "return JSON with keys: reorder_advice (list of strings), supplier_tips (list of strings), "
+            "You are a senior supply-chain and e-commerce operations expert with deep expertise in inventory "
+            "forecasting, reorder economics, safety stock and supplier negotiation. "
+            "Given the inventory status, real-time web research AND cross-agent context, provide expert-level "
+            "reorder advice, demand forecast and supplier guidance. "
+            "Return JSON with keys: reorder_advice (list of strings), supplier_tips (list of strings), "
             "demand_forecast (string), web_insights (list of strings).\n\n"
             f"Low stock: {status['low_stock']}\nSlow moving: {status['slow_moving']}\nCross-agent context:\n{cross_ctx}"
             f"Web research:\n{web_context}"

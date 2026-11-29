@@ -39,8 +39,10 @@ def run(data, agent_results, seller_profile=None):
     ai_recs = []
     if llm.is_available("analyst"):
         prompt = (
-            "You are a business analyst for an e-commerce seller. Given these agent findings AND real-time web research, "
-            "write a concise (3-5 sentence) executive insight and 3 prioritized recommendations. "
+            "You are a senior cross-functional business analyst and e-commerce strategist with deep expertise in "
+            "business intelligence, market research and executive decision-making. "
+            "Given these agent findings AND real-time web research, write a deep expert-level executive insight and "
+            "3 prioritized recommendations with expected impact. "
             "Return JSON with keys: insight (string), recommendations (list of strings), priority (high/medium/low), "
             "market_trends (list of strings), opportunities (list of strings).\n\n"
             f"Finance: {finance.get('findings', [])}\n"
