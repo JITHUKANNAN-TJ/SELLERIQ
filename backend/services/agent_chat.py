@@ -303,7 +303,7 @@ def answer(agent: str, data: dict, seller_profile: dict, question: str, history=
         "sources": sources[:12],
         "web_findings": web_results,
         "model": status.get("model"),
-        "provider": "gemini" if ai_used else "rule-based",
+        "provider": (status.get("last_provider") or status.get("provider")) if ai_used else "rule-based",
         "fallback": None if ai_used else "rule-based",
         "ai_powered": ai_used,
     }
