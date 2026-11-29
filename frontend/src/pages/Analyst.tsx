@@ -27,7 +27,7 @@ export default function Analyst() {
 
   const insights: string[] = [];
   if ((s.profit_margin_pct || 0) < 10) insights.push("Net profit margin is low — review pricing and costs.");
-  if (dashboard.product_profitability?.some((p: any) => p.margin_pct < 15)) insights.push("Some products have very low margins.");
+  if ((dashboard.product_profitability || []).filter((p: any) => p.product_name && (p.revenue > 0 || p.profit > 0)).some((p: any) => p.margin_pct < 15)) insights.push("Some products have very low margins.");
   if ((sent.negative || 0) > (sent.positive || 0)) insights.push("Negative reviews outweigh positive — investigate quality.");
   if (inv.low_stock?.length) insights.push("Stockout risk on popular items may hurt sales.");
   const insight = insights.length >= 2 ? "Business performance needs attention across multiple areas." : "Business is relatively stable.";

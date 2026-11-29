@@ -18,7 +18,7 @@ export default function Finance() {
   if (!dashboard) return <EmptyState title="No data" hint="Upload CSVs first." />;
 
   const s = dashboard.summary || {};
-  const products = dashboard.product_profitability || [];
+  const products = (dashboard.product_profitability || []).filter((p: any) => p.product_name && (p.revenue > 0 || p.profit > 0 || p.quantity_sold > 0));
   const expenses = dashboard.expense_breakdown || {};
   const expenseData = Object.entries(expenses).map(([k, v]) => ({ name: k, value: v as number }));
   const COLORS = ["#10b981", "#059669", "#34d399", "#6ee7b7", "#047857", "#a7f3d0"];

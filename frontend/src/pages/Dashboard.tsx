@@ -40,7 +40,7 @@ export default function Dashboard() {
   if (!dashboard) return <EmptyState title="No data yet" hint="Upload your CSV files or load sample data to see insights." />;
 
   const s = dashboard.summary || {};
-  const products = dashboard.product_profitability || [];
+  const products = (dashboard.product_profitability || []).filter((p: any) => p.product_name && (p.revenue > 0 || p.profit > 0 || p.quantity_sold > 0));
   const inv = dashboard.inventory || { low_stock: [], slow_moving: [] };
   const sent = dashboard.sentiment || {};
   const expenses = dashboard.expense_breakdown || {};

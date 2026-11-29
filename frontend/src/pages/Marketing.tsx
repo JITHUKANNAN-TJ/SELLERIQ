@@ -14,7 +14,7 @@ export default function Marketing() {
   if (!seller) return <EmptyState title="No seller profile" />;
   if (loading && !dashboard) return <Loading text="Loading marketing data..." />;
 
-  const products = dashboard?.product_profitability || [];
+  const products = (dashboard?.product_profitability || []).filter((p: any) => p.product_name && (p.revenue > 0 || p.profit > 0 || p.quantity_sold > 0));
   const listingData = products.map((p: any) => ({
     name: p.product_name,
     score: Math.min(100, 40 + (p.revenue > 1000 ? 20 : 0) + (p.margin_pct > 20 ? 20 : 0) + (p.quantity_sold > 5 ? 20 : 0)),
