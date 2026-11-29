@@ -15,7 +15,17 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash
+      - key: GEMINI_KEYS
+        sync: false
+      - key: BACKUP_PROVIDER
+        value: opencode
+      - key: OPENCODE_API_KEY
+        sync: false
+      - key: OPENCODE_BASE_URL
+        value: https://opencode.ai/inference
+      - key: OPENCODE_MODEL
+        value: glm-5.3-flash
       - key: JWT_SECRET
         generateValue: true
       - key: PYTHON_VERSION
-        value: "3.12"
+        value: "3.11"

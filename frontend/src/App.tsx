@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 import { SellerProvider } from "./context/SellerContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import AppShell from "./layout/AppShell";
@@ -19,7 +20,16 @@ import Register from "./pages/Register";
 
 function ProtectedRoute() {
   const { user, loading } = useAuth();
-  if (loading) return <div className="flex items-center justify-center min-h-screen text-zinc-500">Loading...</div>;
+  if (loading) return (
+    <div className="flex items-center justify-center min-h-screen bg-zinc-50 dark:bg-zinc-950">
+      <div className="flex flex-col items-center gap-3">
+        <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center animate-pulse">
+          <Sparkles size={20} className="text-white" />
+        </div>
+        <div className="text-sm text-zinc-500 dark:text-zinc-400">Loading SELLERIQ...</div>
+      </div>
+    </div>
+  );
   if (!user) return <Navigate to="/login" replace />;
   return <Outlet />;
 }

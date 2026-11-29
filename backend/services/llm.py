@@ -6,7 +6,9 @@ import hashlib
 import threading
 from dotenv import load_dotenv
 
-load_dotenv()
+# Load .env from the backend directory
+_backend_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+load_dotenv(os.path.join(_backend_dir, ".env"))
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
