@@ -4,6 +4,7 @@ import { Package } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
+import AgentChat from "../components/AgentChat";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function Inventory() {
@@ -144,6 +145,7 @@ export default function Inventory() {
           ) : <EmptyState title="No reorder needed" />}
         </div>
       </Card>
+      <AgentChat agent="inventory" accent="#0ea5e9" title="Inventory Agent" />
     </div>
   );
 }

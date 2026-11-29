@@ -4,6 +4,7 @@ import { Brain } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
+import AgentChat from "../components/AgentChat";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function Analyst() {
@@ -108,6 +109,7 @@ export default function Analyst() {
           </div>
         </Card>
       </div>
+      <AgentChat agent="analyst" accent="#6366f1" title="Business Analyst" />
     </div>
   );
 }

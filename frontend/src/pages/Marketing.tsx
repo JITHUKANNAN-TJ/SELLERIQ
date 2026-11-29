@@ -4,6 +4,7 @@ import { Megaphone } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
+import AgentChat from "../components/AgentChat";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function Marketing() {
@@ -136,6 +137,7 @@ export default function Marketing() {
         <CardHeader title="Recommendations" subtitle="Run analysis for AI marketing insights" accent="#8b5cf6" />
         <div className="p-4 text-sm text-zinc-500">Use the "Ask SELLERIQ" page to get marketing-specific findings and recommendations.</div>
       </Card>
+      <AgentChat agent="marketing" accent="#8b5cf6" title="Marketing Agent" />
     </div>
   );
 }

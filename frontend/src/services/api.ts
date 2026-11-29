@@ -30,6 +30,12 @@ export const api = {
   },
   analyze: (sellerId: number, question: string, refresh = false) =>
     request("/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ seller_id: sellerId, question, refresh }) }),
+  agentChat: (agent: string, sellerId: number, question: string, history: any[] = [], refresh = false) =>
+    request(`/chat/${agent}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ seller_id: sellerId, question, history, refresh }),
+    }),
   dashboard: (sellerId: number) => request(`/dashboard/${sellerId}`),
   analyses: (sellerId: number) => request(`/analyses/${sellerId}`),
   loadSample: (sellerId: number) => request(`/load-sample/${sellerId}`, { method: "POST" }),

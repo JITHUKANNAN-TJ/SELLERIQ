@@ -3,6 +3,7 @@ import { useSeller } from "../context/SellerContext";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
+import AgentChat from "../components/AgentChat";
 import KpiCard from "../components/ui/KpiCard";
 import { ShieldCheck } from "lucide-react";
 
@@ -63,6 +64,7 @@ export default function Verification() {
           ) : "Run an analysis to see fact-check sources."}
         </div>
       </Card>
+      <AgentChat agent="verification" accent="#64748b" title="Verification Agent" />
     </div>
   );
 }

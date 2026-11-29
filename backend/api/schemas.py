@@ -19,6 +19,18 @@ class AnalyzeRequest(BaseModel):
     refresh: bool = False
 
 
+class ChatMessage(BaseModel):
+    role: str = "user"
+    content: str
+
+
+class AgentChatRequest(BaseModel):
+    seller_id: int
+    question: str
+    history: List[ChatMessage] = []
+    refresh: bool = False
+
+
 class WebResearchRequest(BaseModel):
     enabled: bool
 

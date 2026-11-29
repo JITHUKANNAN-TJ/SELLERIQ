@@ -5,6 +5,7 @@ import { EmptyState, Loading } from "../components/ui/Loading";
 import KpiCard from "../components/ui/KpiCard";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
+import AgentChat from "../components/AgentChat";
 import { XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, BarChart, Bar, PieChart, Pie, Cell, Legend } from "recharts";
 
 const money = (n: any) => (typeof n === "number" ? n.toLocaleString() : n);
@@ -116,6 +117,7 @@ export default function Finance() {
           </table>
         </div>
       </Card>
+      <AgentChat agent="finance" accent="#10b981" title="Finance Agent" />
     </div>
   );
 }

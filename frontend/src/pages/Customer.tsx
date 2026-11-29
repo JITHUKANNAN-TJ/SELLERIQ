@@ -4,6 +4,7 @@ import { MessageSquare } from "lucide-react";
 import { EmptyState, Loading } from "../components/ui/Loading";
 import { Card, CardHeader } from "../components/ui/Card";
 import AgentHeader from "../components/ui/AgentHeader";
+import AgentChat from "../components/AgentChat";
 import KpiCard from "../components/ui/KpiCard";
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 
@@ -103,6 +104,7 @@ export default function Customer() {
           ) : <EmptyState title="No recurring complaints" />}
         </div>
       </Card>
+      <AgentChat agent="customer" accent="#f59e0b" title="Customer Agent" />
     </div>
   );
 }

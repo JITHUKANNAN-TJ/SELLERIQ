@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from sqlalchemy.orm import Session
 from ..database import get_db, models
 from ..database import db as dbmod
-from .schemas import SellerOnboard, AnalyzeRequest, ApprovalRequest, WebResearchRequest
+from .schemas import SellerOnboard, AnalyzeRequest, ApprovalRequest, WebResearchRequest, AgentChatRequest
 from ..services import data_processor
 from ..workflows import seller_workflow
 import json
@@ -142,6 +142,30 @@ def analyze(payload: AnalyzeRequest, db: Session = Depends(get_db)):
         db.add(rec)
     db.commit()
     return {"analysis_id": a.id, **result["final"]}
+
+
+@router.post("/chat/{agent}")
+def chat_with_agent(agent: str, payload: AgentChatRequest, db: Session = Depends(get_db)):
+    from ..services import agent_chat
+
+    key = (agent or "").lower()
+    if key not in agent_chat.AGENT_PROFILES:
+        raise HTTPException(400, f"Unknown agent: {agent}")
+
+    seller = db.query(models.Seller).filter(models.Seller.id == payload.seller_id).first()
+    if not seller:
+        raise HTTPException(404, "Seller not found")
+
+    profile = {
+        "name": seller.name,
+        "business_type": seller.business_type or "general",
+        "goals": seller.goals or "",
+        "sales_channels": seller.sales_channels or "",
+        "challenges": seller.challenges or "",
+    }
+    data = data_processor.load_seller_data(db, payload.seller_id)
+    history = [h.dict() for h in (payload.history or [])]
+    return agent_chat.answer(key, data, profile, payload.question, history, payload.refresh)
 
 
 @router.get("/dashboard/{seller_id}")
